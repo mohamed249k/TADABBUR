@@ -58,10 +58,14 @@ describe('Phase 3 Critical Acceptance Scenarios Verification', () => {
       expect(swContent).toContain("const PRECACHE_ASSETS = [");
       expect(swContent).toContain("'./favicon.svg'");
       expect(swContent).toContain("'./manifest.webmanifest'");
+      expect(swContent).toContain("'./fonts/amiri-quran-regular.woff2'");
+      expect(swContent).toContain("'./fonts/cairo.woff2'");
 
       // Verify files exist in public directory
       expect(fs.existsSync(path.resolve(process.cwd(), 'public/favicon.svg'))).toBe(true);
       expect(fs.existsSync(path.resolve(process.cwd(), 'public/manifest.webmanifest'))).toBe(true);
+      expect(fs.existsSync(path.resolve(process.cwd(), 'public/fonts/amiri-quran-regular.woff2'))).toBe(true);
+      expect(fs.existsSync(path.resolve(process.cwd(), 'public/fonts/cairo.woff2'))).toBe(true);
     });
   });
 
@@ -284,7 +288,7 @@ describe('Phase 3 Critical Acceptance Scenarios Verification', () => {
       const sw = fs.readFileSync(swPath, 'utf-8');
 
       // 1. Cache name versioned
-      expect(sw).toContain("const CACHE_NAME = 'tadabbur-cache-v1'");
+      expect(sw).toContain("const CACHE_NAME = 'tadabbur-cache-v2'");
 
       // 2. Install listener with skipWaiting
       expect(sw).toContain("self.addEventListener('install'");
@@ -294,9 +298,9 @@ describe('Phase 3 Critical Acceptance Scenarios Verification', () => {
       expect(sw).toContain("self.addEventListener('activate'");
       expect(sw).toContain("self.clients.claim()");
 
-      // 4. Fetch listener with Cache-First for Google Fonts
-      expect(sw).toContain("url.origin === 'https://fonts.googleapis.com'");
-      expect(sw).toContain("url.origin === 'https://fonts.gstatic.com'");
+      // 4. Fetch listener with Cache-First for local fonts
+      expect(sw).toContain("url.pathname.includes('/fonts/') || url.pathname.endsWith('.woff2')");
+      expect(sw).not.toContain("fonts.googleapis.com");
 
       // 5. Offline navigation fallback
       expect(sw).toContain("event.request.mode === 'navigate'");

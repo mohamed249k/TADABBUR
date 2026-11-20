@@ -6,6 +6,42 @@
  * responsive desktop/tablet/mobile breakpoints, and accessible WCAG AA contrast.
  */
 
+/* =====================================================================
+ * Self-Hosted Local Fonts (SIL Open Font License 1.1)
+ * Zero Runtime External Dependency (100% Offline Capable)
+ * ===================================================================== */
+@font-face {
+  font-family: 'Amiri Quran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-quran-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/amiri-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./assets/fonts/cairo.woff2') format('woff2');
+}
+
 :root {
   /* Color Palette — Light Theme (Default) */
   --color-primary: #0f3d3e;

@@ -5,12 +5,16 @@
  * and handling offline navigation requests.
  */
 
-const CACHE_NAME = 'tadabbur-cache-v1';
+const CACHE_NAME = 'tadabbur-cache-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './favicon.svg',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './fonts/amiri-quran-regular.woff2',
+  './fonts/amiri-regular.woff2',
+  './fonts/amiri-bold.woff2',
+  './fonts/cairo.woff2'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,16 +45,19 @@ self.addEventListener('fetch', (event) => {
   // Only handle GET requests
   if (event.request.method !== 'GET') return;
 
+  // Same-origin assets: Cache-First for fonts and static assets, Stale-While-Revalidate for app shell
   const url = new URL(event.request.url);
 
-  // If requesting Google Fonts, cache them with Cache-First
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
+  // If requesting local fonts, serve with Cache-First
+  if (url.pathname.includes('/fonts/') || url.pathname.endsWith('.woff2')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) => {
         return cache.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
           return fetch(event.request).then((networkResponse) => {
-            cache.put(event.request, networkResponse.clone());
+            if (networkResponse && networkResponse.status === 200) {
+              cache.put(event.request, networkResponse.clone());
+            }
             return networkResponse;
           });
         });
@@ -59,7 +66,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin assets: Stale-While-Revalidate
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {
