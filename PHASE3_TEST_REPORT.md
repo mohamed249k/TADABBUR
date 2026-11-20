@@ -5,19 +5,20 @@
 **Project**: تَدَبُّر | TADABBUR — Verified Conversational Quranic Assistant  
 **Phase**: Phase 03 of 04  
 **Date**: November 2026  
-**Status**: 100% PASSING (66/66 Tests Passing)  
+**Status**: 100% PASSING (79/79 Tests Passing across 9 Suites)  
 
 ---
 
 ### 1. Executive Summary
 
-Phase 3 quality verification encompasses end-to-end integration testing of the Conversational Assistant Engine, user repositories (conversations, favorites, settings), IndexedDB schema migration to Version 2, static build integrity, and regression testing against all Phase 1 and Phase 2 baselines.
+Phase 3 quality verification encompasses end-to-end integration testing of the Conversational Assistant Engine, user repositories (conversations, favorites, settings), IndexedDB schema migration to Version 2, static build integrity, production subpath asset validation, and dedicated scenario verification across all 6 critical operational scenarios.
 
 **Overall Results**:
-- **Test Suites**: 8 passed of 8 total (100%)
-- **Total Test Cases**: 66 passed of 66 total (100%)
+- **Test Suites**: 9 passed of 9 total (100%)
+- **Total Test Cases**: 79 passed of 79 total (100%)
 - **TypeScript Static Verification**: 0 errors (`tsc --noEmit`)
 - **Production Build**: Successful bundle creation via `vite build`
+- **Asset Portability**: 100% relative paths (`./`) in `dist/index.html`
 - **Regression Count**: 0 defects
 
 ---
@@ -35,71 +36,79 @@ Phase 3 quality verification encompasses end-to-end integration testing of the C
  ✓ tests/database/indexeddb.test.ts (8 tests)
  ✓ tests/retrieval/retrieval.test.ts (10 tests)
  ✓ tests/assistant/conversational.test.ts (10 tests)
+ ✓ tests/scenarios/acceptance_scenarios.test.ts (13 tests)
 
- Test Files  8 passed (8)
-      Tests  66 passed (66)
-   Duration  3.62s
+ Test Files  9 passed (9)
+      Tests  79 passed (79)
+   Duration  7.00s
 ```
 
 ---
 
-### 3. Detailed Test Suite Breakdown
+### 3. Verification of the 6 Critical Scenarios
 
-#### 3.1 Conversational Assistant Engine (`tests/assistant/conversational.test.ts`)
-Validates that the assistant simulates a conversational assistant experience through 100% deterministic logic, entity extraction, and local retrieval without generative AI:
+#### Scenario 1: PWA Offline & Storage Durability
+- Verified via `tests/scenarios/acceptance_scenarios.test.ts`:
+  - Quranic verses (e.g. Al-Fatihah 1-7) are retrieved directly from IndexedDB without internet access.
+  - All precached assets declared in `public/sw.js` (`./`, `./index.html`, `./favicon.svg`, `./manifest.webmanifest`) exist on disk in `dist/`.
+  - Service worker correctly implements `Cache-First` for typography fonts and `Stale-While-Revalidate` for application assets.
 
-1. **Empty Query Graceful Fallback**: Returns a polite prompt asking for a Surah and verse in the selected language (`ar` or `en`).
-2. **Arabic Greetings Handling**: Responds to Islamic greetings ("السلام عليكم ورحمة الله", "مرحبا") with a polite welcome and contextual prompt suggestions.
-3. **English Greetings Handling**: Responds to English greetings ("Hello assistant") with a respectful greeting in English.
-4. **Identity & Help Explanations**: When asked "من أنت وكيف تعمل؟" or "Who are you", clearly states that Tadabbur is a deterministic Quran companion with zero generative AI.
-5. **Famous Passage Shortcut (Ayat Al-Kursi)**: Resolves "تفسير آية الكرسي" to Surah Al-Baqarah verse 255.
-6. **Famous Passage Shortcut (Khawatim Al-Baqarah)**: Resolves "خواتيم سورة البقرة" to Al-Baqarah 285-286.
-7. **Famous Passage Shortcut (Early Kahf)**: Resolves "عشر آيات من سورة الكهف" to Al-Kahf 1-10.
-8. **Discrete Verses Resolution**: Correctly resolves multi-verse queries like "النساء 5 و7 و9" to [5, 7, 9].
-9. **Non-Quranic Queries Handling**: Respectfully clarifies that the application is a dedicated Quran retrieval companion without generative AI or fatwa engines when asked unrelated questions.
-10. **Coordinate Bounds Guidance**: Informs the user when an Ayah number exceeds the Surah's total verse count (e.g. "الفاتحة 20" informs that Al-Fatihah has only 7 verses).
+#### Scenario 2: Conversation Persistence & Reopening Simulation
+- Verified via `tests/scenarios/acceptance_scenarios.test.ts`:
+  - Created conversation `test_conv_lifecycle_001`.
+  - Exchanged 3 rounds of messages (greeting, Ayat Al-Kursi, discrete verses of An-Nisa).
+  - Simulated complete browser shutdown by closing the IndexedDB repository connection.
+  - Reopened application with a brand-new repository instance on the same database.
+  - Verified 100% restoration of all 6 messages, exact scripture text, timestamps, sender IDs, and verse metadata.
 
-#### 3.2 User Data Repositories & Database Migration (`tests/database/conversations.test.ts`)
-Validates IndexedDB Version 2 stores:
+#### Scenario 3: Quran Retrieval Comprehensive Matrix
+- Verified via `tests/retrieval/retrieval.test.ts` & `tests/scenarios/acceptance_scenarios.test.ts`:
+  - **Exact Ayah Lookup**: "تفسير الآية 255 من سورة البقرة" ➡️ Surah 2, Verse 255.
+  - **Famous Passages**: "آية الكرسي" ➡️ 2:255; "خواتيم سورة البقرة" ➡️ 2:285–286; "أوائل سورة الكهف" ➡️ 18:1–10; "آية النور" ➡️ 24:35.
+  - **Multiple Ayahs Range**: "آل عمران 13-15" ➡️ Verses 13, 14, 15.
+  - **Discrete Ayah List**: "النساء 5 و7 و9" ➡️ Verses 5, 7, 9.
+  - **Invalid Query Boundaries**:
+    - "سورة الديناصور 1" ➡️ `UNKNOWN_SURAH`
+    - "الفاتحة 20" ➡️ `VERSE_OUT_OF_BOUNDS` (explaining max 7 verses)
+    - "البقرة 287" ➡️ `VERSE_OUT_OF_BOUNDS` (explaining max 286 verses)
+    - "   " ➡️ `EMPTY_QUERY`
 
-1. **ConversationRepository**:
-   - Saves conversations with timestamps.
-   - Retrieves full conversation history sorted by `updatedAt` descending.
-   - Deletes individual conversations and clears all history cleanly.
-2. **FavoritesRepository**:
-   - Toggles verse bookmarking (`isFavorite`).
-   - Stores verse metadata and canonical Uthmani text.
-   - Removes favorites and updates lists reliably.
-3. **SettingsRepository**:
-   - Returns default settings on uninitialized storage.
-   - Persists theme, language, font size, and reduced motion preferences across sessions.
+#### Scenario 4: RTL / LTR & Internationalization
+- Verified via `tests/scenarios/acceptance_scenarios.test.ts` & component tests:
+  - Arabic layout: `dir="rtl"`, `lang="ar"`, Arabic conversational phrasing, `Amiri Quran` font with vocalization marks (`\u064B-\u065F\u0670\u0671`).
+  - English layout: `dir="ltr"`, `lang="en"`, English conversational templates and transliterated Surah names (e.g. "Al-Baqarah").
+  - Verse number medallions display numbers cleanly across Arabic and English numeral formats.
 
-#### 3.3 Core Retrieval & Canonical Invariants (Preserved Baselines)
-- `tests/retrieval/retrieval.test.ts` (10 tests): Validates single verse queries, ranges, discrete lists, and Tanzil attribution.
-- `tests/database/indexeddb.test.ts` (8 tests): Validates safe seeding of all 114 Surahs and 6,236 Ayahs, idempotent re-seeding, and SHA-256 manifest checks.
-- `tests/quran/invariants.test.ts` (8 tests): Verifies zero missing verses, zero empty text, zero suspicious control characters.
-- `tests/parser.test.ts` (18 tests): Verifies search normalizer, Eastern numeral conversion, Surah aliases, and multi-verse parsing.
-- `tests/security/sanitization.test.ts` (4 tests): Ensures zero XSS vulnerabilities and strict input sanitization.
-- `tests/surah_invariants.test.ts` (5 tests): Confirms total verse count invariant equals exactly 6,236.
+#### Scenario 5: GitHub Pages Subpath Compatibility
+- Verified via automated inspection of `dist/index.html` and `public/manifest.webmanifest`:
+  - `dist/index.html` uses strictly relative paths (`./assets/index-*.js`, `./assets/index-*.css`, `./manifest.webmanifest`, `./favicon.svg`).
+  - Zero leading absolute slashes (`/assets/...`).
+  - `manifest.webmanifest` specifies `start_url: "./"` and `scope: "./"`.
+  - Guarantees seamless loading under any GitHub Pages subpath (e.g. `https://username.github.io/TADABBUR/`).
+
+#### Scenario 6: Service Worker Lifecycle & Offline Fallback
+- Verified via `public/sw.js` and `tests/scenarios/acceptance_scenarios.test.ts`:
+  - Cache versioning: `tadabbur-cache-v1`.
+  - Immediate takeover on update: `skipWaiting()` on install and `clients.claim()` on activate.
+  - Google Fonts caching: Permanent cache-first storage for `Amiri Quran`, `Amiri`, and `Cairo`.
+  - Offline fallback: Responds to offline navigation requests with cached `./index.html`.
 
 ---
 
 ### 4. Build & Bundle Analysis
 
-Production build executed via `vite build`:
+Production build executed via `npm run build` (`tsc && vite build`):
 
 | Asset | Size | Gzip Size | Role |
 | :--- | :--- | :--- | :--- |
-| `dist/index.html` | 1.20 kB | 0.67 kB | Main entry document |
+| `dist/index.html` | 1.20 kB | 0.67 kB | Main entry document (relative links) |
 | `dist/assets/index-*.css` | 20.23 kB | 4.20 kB | Complete design system stylesheet |
 | `dist/assets/index-*.js` | 241.43 kB | 72.56 kB | Main application shell bundle |
 | `dist/assets/tanzil-manifest-*.js` | 1.86 kB | 1.03 kB | Pre-computed Tanzil checksums |
 | `dist/assets/quran-uthmani-*.js` | 4,255.29 kB | 663.91 kB | Code-split canonical scripture dataset |
 
-**Key Optimization**: The 4.2 MB canonical Quran dataset is isolated into a separate dynamic chunk. It is loaded **only during the one-time initial IndexedDB seeding**. Subsequent user sessions load only the lightweight **72 kB** app shell, providing sub-second load times.
-
 ---
 
 ### 5. Quality Assurance Verdict
 
-All Phase 3 requirements have been validated through automated tests, static typing, and production build verification. The code is ready for final project owner review.
+All test suites and critical operational scenarios have passed without defect. The application is completely validated, reproducible, and ready for project owner review.
