@@ -1,0 +1,40 @@
+{
+  "manifestVersion": "1.0.0",
+  "sourceName": "Tanzil Project",
+  "sourceUrl": "https://tanzil.net/",
+  "sourceEdition": "Tanzil Quran Text (Uthmani, Version 1.1)",
+  "retrievalTimestamp": "2026-11-20T12:09:42.269Z",
+  "license": "Creative Commons Attribution 3.0",
+  "licenseUrl": "https://tanzil.net/docs/Text_License",
+  "copyrightNotice": "Tanzil Quran Text Copyright (C) 2007-2026 Tanzil Project",
+  "termsOfUse": [
+    "Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED.",
+    "This Quran text can be used in any website or application, provided that its source (Tanzil Project) is clearly indicated, and a link is made to tanzil.net to enable users to keep track of changes.",
+    "This copyright notice shall be included in all verbatim copies of the text, and shall be reproduced appropriately in all files derived from or containing substantial portion of this text."
+  ],
+  "totalSurahs": 114,
+  "totalAyahs": 6236,
+  "files": {
+    "rawUthmani": {
+      "fileName": "quran-uthmani.txt",
+      "sha256": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f",
+      "byteCount": 1396087
+    },
+    "rawSimpleClean": {
+      "fileName": "quran-simple-clean.txt",
+      "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610",
+      "byteCount": 781176
+    },
+    "canonicalUthmani": {
+      "fileName": "quran-uthmani.json",
+      "sha256": "cba820c8c1ad243835377135bd5ac4e805631cad76caf6c0d1a8e4b6d7f043a1",
+      "recordCount": 6236
+    },
+    "canonicalSearch": {
+      "fileName": "quran-search.json",
+      "sha256": "1bf79b9a92423160013590306907f6ffffdccea6313c926f0390cd9b4f73b3cd",
+      "recordCount": 6236
+    }
+  },
+  "validationStatus": "VERIFIED"
+}

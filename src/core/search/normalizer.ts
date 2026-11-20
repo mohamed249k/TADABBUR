@@ -28,9 +28,14 @@ export function normalizeArabicLetters(text: string): string {
     .replace(/ى/g, 'ي');
 }
 
+export function stripHtml(text: string): string {
+  return text.replace(/<[^>]*>/g, '');
+}
+
 export function normalizeForSearch(input: string): string {
   if (!input) return '';
-  const convertedNumerals = convertEasternNumerals(input);
+  const noHtml = stripHtml(input);
+  const convertedNumerals = convertEasternNumerals(noHtml);
   const stripped = stripTashkeel(convertedNumerals);
   const normalized = normalizeArabicLetters(stripped);
   return normalized.trim().toLowerCase();

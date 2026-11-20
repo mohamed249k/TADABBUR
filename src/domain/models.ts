@@ -22,9 +22,11 @@ export interface AyahRecord {
   verseNumber: number; // 1 - N within Surah
   textUthmani: string; // Verbatim Tanzil Uthmani text (immutable)
   textClean: string; // Normalized diacritic-free text for search
-  juz: number; // 1 - 30
-  hizbQuarter: number; // 1 - 240
-  pageNumber: number; // 1 - 604 Madinah Mushaf
+  hasBismillahPrefix: boolean; // True for verse 1 of Surahs 2-114 (except 9)
+  verseTextWithoutBismillah?: string; // Derived text without unnumbered Bismillah prefix
+  juz?: number; // 1 - 30
+  hizbQuarter?: number; // 1 - 240
+  pageNumber?: number; // 1 - 604 Madinah Mushaf
 }
 
 export interface TafsirSourceMetadata {

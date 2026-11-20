@@ -1,0 +1,21 @@
+{
+  "project": "Tadabbur (تَدَبُّر)",
+  "source": "Tanzil Project (tanzil.net)",
+  "retrievalTimestamp": "2026-11-20T12:02:26.447Z",
+  "license": "Creative Commons Attribution 3.0 (with verbatim copying clause)",
+  "licenseUrl": "https://tanzil.net/docs/Text_License",
+  "files": {
+    "uthmani": {
+      "fileName": "quran-uthmani.txt",
+      "url": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&marks=true&sajdah=true&tatweel=true&agree=true",
+      "byteCount": 1396087,
+      "sha256": "6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f"
+    },
+    "simpleClean": {
+      "fileName": "quran-simple-clean.txt",
+      "url": "https://tanzil.net/pub/download/index.php?quranType=simple-clean&outType=txt-2&agree=true",
+      "byteCount": 781176,
+      "sha256": "228df2a717671aeb9d2ff573002bd28d6b3f973f4bc7153554e3a81663d67610"
+    }
+  }
+}
