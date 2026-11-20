@@ -6,7 +6,7 @@
  */
 
 export const TADABBUR_DB_NAME = 'tadabbur_database';
-export const CURRENT_DB_VERSION = 1;
+export const CURRENT_DB_VERSION = 2;
 
 export const STORES = {
   SURAHS: 'surahs',
@@ -17,6 +17,7 @@ export const STORES = {
   USER_SETTINGS: 'user_settings',
   FAVORITES: 'favorites',
   SEARCH_HISTORY: 'search_history',
+  CONVERSATIONS: 'conversations',
   DATABASE_METADATA: 'database_metadata'
 } as const;
 

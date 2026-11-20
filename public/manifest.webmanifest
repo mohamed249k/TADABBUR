@@ -1,0 +1,22 @@
+{
+  "name": "تَدَبُّر | TADABBUR — مساعد التفسير القرآني الموثق",
+  "short_name": "تَدَبُّر",
+  "description": "مساعد قرآني رقمي موثق لاسترجاع آيات القرآن الكريم وتفاسيرها المعتمدة محلياً بالكامل بدون ذكاء اصطناعي توليدي",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f4",
+  "theme_color": "#0f3d3e",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["education", "reference", "books"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

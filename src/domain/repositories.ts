@@ -1,4 +1,6 @@
 import { SurahMetadata, AyahRecord, TafsirSourceMetadata, TafsirEntry, DataPackageManifest } from './models';
+import { Conversation } from './conversation';
+import { FavoriteVerse, AppSettings } from './settings';
 
 /**
  * Abstract Quran data repository interface.
@@ -34,4 +36,36 @@ export interface IPackageRepository {
   installPackage(packageData: ArrayBuffer, manifest: DataPackageManifest): Promise<void>;
   removePackage(packageId: string): Promise<void>;
   verifyPackageIntegrity(packageId: string): Promise<boolean>;
+}
+
+/**
+ * Abstract Conversation repository interface.
+ * Manages chat conversations and message history.
+ */
+export interface IConversationRepository {
+  getAllConversations(): Promise<Conversation[]>;
+  getConversation(id: string): Promise<Conversation | null>;
+  saveConversation(conversation: Conversation): Promise<void>;
+  deleteConversation(id: string): Promise<void>;
+  clearAllConversations(): Promise<void>;
+}
+
+/**
+ * Abstract Favorites repository interface.
+ * Manages bookmarked Quranic verses.
+ */
+export interface IFavoritesRepository {
+  getAllFavorites(): Promise<FavoriteVerse[]>;
+  isFavorite(surahId: number, verseNumber: number): Promise<boolean>;
+  addFavorite(favorite: FavoriteVerse): Promise<void>;
+  removeFavorite(id: string): Promise<void>;
+}
+
+/**
+ * Abstract User Settings repository interface.
+ * Manages UI and reading preferences.
+ */
+export interface ISettingsRepository {
+  getSettings(): Promise<AppSettings>;
+  saveSettings(settings: AppSettings): Promise<void>;
 }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3d3e"/>
+      <stop offset="100%" stop-color="#071b1c"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#c59b27"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded squircle -->
+  <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#emeraldGrad)" stroke="#c59b27" stroke-width="2"/>
+  
+  <!-- Islamic Eight-Pointed Star (Rub el Hizb) Motif -->
+  <g transform="translate(50, 50)">
+    <!-- Square 1 -->
+    <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" rx="3"/>
+    <!-- Square 2 rotated 45 deg -->
+    <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" rx="3" transform="rotate(45)"/>
+    <!-- Center circle and jewel -->
+    <circle cx="0" cy="0" r="10" fill="#0f3d3e" stroke="url(#goldGrad)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="url(#goldGrad)"/>
+  </g>
+</svg>

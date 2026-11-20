@@ -93,6 +93,14 @@ export async function openDatabase(
           db.createObjectStore(STORES.DATABASE_METADATA, { keyPath: 'key' });
         }
       }
+
+      if (oldVersion < 2) {
+        // 10. Conversations & Chat History
+        if (!db.objectStoreNames.contains(STORES.CONVERSATIONS)) {
+          const convStore = db.createObjectStore(STORES.CONVERSATIONS, { keyPath: 'id' });
+          convStore.createIndex('by_updatedAt', 'updatedAt', { unique: false });
+        }
+      }
     };
 
     request.onsuccess = () => resolve(request.result);
