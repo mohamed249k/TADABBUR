@@ -1,0 +1,51 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 105,
+  "surahNameAr": "الفيل",
+  "totalVerses": 5,
+  "recordCount": 3,
+  "records": [
+    {
+      "id": "al-muyassar:105:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 105,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "ألم يجعل ما دبروه من شر في إبحلال وتضييع؟",
+      "volumeNumber": 1,
+      "pageStart": 601,
+      "pageEnd": 601,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:105:3_4",
+      "sourceId": "al-muyassar",
+      "surahId": 105,
+      "fromAyah": 3,
+      "toAyah": 4,
+      "textContent": "وبعث عليهم طيرا في جماعات متتابعة، تقذههم بحجارة من طين متحجر.",
+      "volumeNumber": 1,
+      "pageStart": 601,
+      "pageEnd": 601,
+      "isMultiAyah": true,
+      "entryType": "multi_ayah",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:105:5_5",
+      "sourceId": "al-muyassar",
+      "surahId": 105,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "textContent": "فجعلهم به محطمين كأوراق الزرع الياسة التي أكلتها البهائم ثم رمت بها. (٢٠١) اعجبوا لإلف قريش وأمنهم، واستقامة مصالحهم، وانتظام رحلتيهم في الشتاء إلى «اليمن»، وي الصيف إلى «الشام»، وتيسير ذلك؛ تلجل ما يحتاجون إليه. (٣) فليشكروا، وليعدوا رب هذا الـيت الذى يعتزون به وهو الكعبة- ، وبسببه نالوا الشرف والرفعة، وليوحدوه ويخلصوا له العمادة. (٤) الذي أطعمهم من جوع شديد، وآمنهم من كزع وخوف عظيم. سورة الماعون ١ ) f' رأيت حال ذلك الذي يكذب بالمعث واخزاء؟ (٢) فذلك الذي يدفع اليتيم الذي مات أبوه وهو صعير بعنف وشدة عن حقه؛ لقساوة (٣) ولا محض غيره عل إطعام المحتاج الذي لا (٤، ٥) فعذاب شديد للمصلين الذين هم عن صلاهم لاهون، لا يقيمونها على وجهها، ولا يؤدونها في وقتها.",
+      "volumeNumber": 1,
+      "pageStart": 601,
+      "pageEnd": 601,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

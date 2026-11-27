@@ -33,3 +33,21 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Raw Source Materials & Local OCR extraction (Private, not for distribution)
+src/source-material/
+temp_ocr/
+*.pdf
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+
+# Local visual acceptance screenshot dumps & redundant intermediate JSON exports
+owner_acceptance_viewport/
+owner_acceptance_empty_state/
+AL_MUYASSAR_FULL_DATASET.json
+AL_MUYASSAR_PILOT_DATASET.json
+AL_MUYASSAR_DATASET_MANIFEST.json
+src/data/tafsir/al-muyassar-production-dataset.json
+

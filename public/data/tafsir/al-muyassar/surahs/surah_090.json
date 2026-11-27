@@ -1,0 +1,23 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 90,
+  "surahNameAr": "البلد",
+  "totalVerses": 20,
+  "recordCount": 1,
+  "records": [
+    {
+      "id": "al-muyassar:90:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 90,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "جزاؤهم جهنم مطبقة مغلقة عليهم.",
+      "volumeNumber": 1,
+      "pageStart": 595,
+      "pageEnd": 595,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

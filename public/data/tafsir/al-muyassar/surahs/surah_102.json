@@ -1,0 +1,79 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 102,
+  "surahNameAr": "التكاثر",
+  "totalVerses": 8,
+  "recordCount": 5,
+  "records": [
+    {
+      "id": "al-muyassar:102:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 102,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "شغلكم عن طاعة الله التفاخر بكثرة الأموال والأولاد.",
+      "volumeNumber": 1,
+      "pageStart": 600,
+      "pageEnd": 600,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:102:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 102,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "واستمر اشتغالكم بذلك إلى أن صرتم إلى المقابر، ودفنتم فيها.",
+      "volumeNumber": 1,
+      "pageStart": 600,
+      "pageEnd": 600,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:102:3_3",
+      "sourceId": "al-muyassar",
+      "surahId": 102,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "textContent": "ما هكذا ينبغي أن يلهيكم التكاثر بالأموال، سوف تتبينون أن الدار الاخرة خير لكم.",
+      "volumeNumber": 1,
+      "pageStart": 600,
+      "pageEnd": 600,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:102:4_4",
+      "sourceId": "al-muyassar",
+      "surahId": 102,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "textContent": "ثم احذروا سوف تعلمون سوء عاقمة انشغالكم عنها.",
+      "volumeNumber": 1,
+      "pageStart": 600,
+      "pageEnd": 600,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:102:5_8",
+      "sourceId": "al-muyassar",
+      "surahId": 102,
+      "fromAyah": 5,
+      "toAyah": 8,
+      "textContent": "ما هكذا ينبغي أن يلهيكم التكاثر بالأموال، لو تعلمون حق العلم لانزجرتم، ولبادرتم إلى إنقاذ أنفسكم من اهلاك. لتبصرن الجحيم، ثم لتبصرتها دون ريب، ثم لتسألن يوم القيامة عن كل أنواع النعيم. . د (٢١) أقسم الله بالدهر؛ لما فه من عجائت قدرة الله الدالة عل عظمته، عل أن بني ادم لفي هلكة ونقصان. ولا يجوز للعبد أن يقسم إلا نالله؛ فإن القسم بغير الله شرك. (٣) إلا الذين آمنوا الله وعملوا عملا صالحا، وأومى بعضهم بعضا بالاستمساك بالحق، والعمل بطاعة الله، والصبر عل ذلك. سورة الهمزة و",
+      "volumeNumber": 1,
+      "pageStart": 600,
+      "pageEnd": 600,
+      "isMultiAyah": true,
+      "entryType": "multi_ayah",
+      "verificationStatus": "verified"
+    }
+  ]
+}

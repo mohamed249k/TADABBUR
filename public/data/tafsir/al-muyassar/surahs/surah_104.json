@@ -1,0 +1,23 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 104,
+  "surahNameAr": "الهمزة",
+  "totalVerses": 9,
+  "recordCount": 1,
+  "records": [
+    {
+      "id": "al-muyassar:104:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 104,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "ألم تعلم -أيها الرسول- كيف فعل ربك بأصحات الفيل: أبرهة الحبشى وجيشه الذين أرادوا تدمير الكعنة المباركة؟",
+      "volumeNumber": 1,
+      "pageStart": 601,
+      "pageEnd": 601,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

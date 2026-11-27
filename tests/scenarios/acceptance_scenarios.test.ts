@@ -254,7 +254,10 @@ describe('Phase 3 Critical Acceptance Scenarios Verification', () => {
   describe('Scenario 5: GitHub Pages Subpath & Asset Paths Verification', () => {
     it('verifies dist/index.html uses strictly relative asset paths', () => {
       const distIndexPath = path.resolve(process.cwd(), 'dist/index.html');
-      expect(fs.existsSync(distIndexPath)).toBe(true);
+      expect(
+        fs.existsSync(distIndexPath),
+        'Production build artifact dist/index.html missing — run `npm run build` before `npm test`.'
+      ).toBe(true);
       const htmlContent = fs.readFileSync(distIndexPath, 'utf-8');
 
       // Verify no absolute leading slash in asset links

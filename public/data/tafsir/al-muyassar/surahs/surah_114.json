@@ -1,0 +1,93 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 114,
+  "surahNameAr": "الناس",
+  "totalVerses": 6,
+  "recordCount": 6,
+  "records": [
+    {
+      "id": "al-muyassar:114:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "قل أيها الرسول-: أعوذ وأعتصم برب الناس، القادر وحده عل رد شر الوسواس.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:114:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "ملك الناس المتصرف في كل شؤونهم، الغني عنهم.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:114:3_3",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "textContent": "إله الناس الذي لا معبود بحق سواه.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:114:4_4",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "textContent": "من أذى الشيطان الذي يوسوس عند الغفلة، ويختفى عند ذكر الله.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:114:5_5",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "textContent": "الذي يسث الشر والشكوك في صدور الناس.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:114:6_6",
+      "sourceId": "al-muyassar",
+      "surahId": 114,
+      "fromAyah": 6,
+      "toAyah": 6,
+      "textContent": "من شياطين الجن والإنس.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

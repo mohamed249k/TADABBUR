@@ -122,12 +122,14 @@ const SURAH_INDEX: SurahLookupEntry[] = SURAHS_METADATA.map((s) => {
 // Stop words to strip out from intent
 const STOP_WORDS_AR = new Set([
   'تفسير', 'معنى', 'شرح', 'سورة', 'سوره', 'اية', 'آية', 'آيات', 'ايات',
-  'رقم', 'من', 'في', 'عن', 'الي', 'إلى', 'حتى', 'بيان', 'الايه', 'الايات'
+  'رقم', 'من', 'في', 'عن', 'الي', 'إلى', 'حتى', 'بيان', 'الايه', 'الايات',
+  'ميسر', 'الميسر', 'ابن', 'كثير', 'ابنكثير'
 ]);
 
 const STOP_WORDS_EN = new Set([
   'tafsir', 'tafseer', 'explain', 'explanation', 'meaning', 'surah', 'sura',
-  'chapter', 'ayah', 'ayahs', 'verse', 'verses', 'of', 'in', 'from', 'to'
+  'chapter', 'ayah', 'ayahs', 'verse', 'verses', 'of', 'in', 'from', 'to',
+  'muyassar', 'kathir', 'ibn-kathir'
 ]);
 
 /**

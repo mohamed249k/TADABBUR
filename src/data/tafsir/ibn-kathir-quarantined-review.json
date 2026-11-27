@@ -1,0 +1,2016 @@
+{
+  "auditDate": "2026-11-25",
+  "sourceId": "ibn-kathir",
+  "stage1QuarantinedCount": 118,
+  "stage1ReviewQueueExcludedCount": 27,
+  "stage2QuarantinedCount": 12,
+  "quarantinedStructuralDefectsCount": 130,
+  "totalExcludedFromProductionCount": 157,
+  "records": [
+    {
+      "id": "ibn-kathir:2:3_39",
+      "surahId": 2,
+      "fromAyah": 3,
+      "toAyah": 39,
+      "pageStart": 117,
+      "pageEnd": 117,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(3-39)",
+        "REVERSED_HEADER_RANGE(hdr='سورة البقرة، الآيتان: ٣٩، ٣')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:3_35",
+      "surahId": 2,
+      "fromAyah": 3,
+      "toAyah": 35,
+      "pageStart": 118,
+      "pageEnd": 119,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(3-35)",
+        "REVERSED_HEADER_RANGE(hdr='سورة البقرة، الآيتان: ٣٥، ٣')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:38_135",
+      "surahId": 2,
+      "fromAyah": 38,
+      "toAyah": 135,
+      "pageStart": 214,
+      "pageEnd": 214,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(38-135)",
+        "REVERSED_HEADER_RANGE(hdr='سورة البقرة، الآيات: ١٣٥ - ٣٨')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:53_55",
+      "surahId": 2,
+      "fromAyah": 53,
+      "toAyah": 55,
+      "pageStart": 497,
+      "pageEnd": 497,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة النساء، الآيات: ٥٣ - ٥٥', p=497)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:60_95",
+      "surahId": 2,
+      "fromAyah": 60,
+      "toAyah": 95,
+      "pageStart": 502,
+      "pageEnd": 503,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة الناء، الآيات: ٦٠- ٩٥', p=502)",
+        "BOGUS_WIDE_RANGE(60-95)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:45_45",
+      "surahId": 2,
+      "fromAyah": 45,
+      "toAyah": 45,
+      "pageStart": 219,
+      "pageEnd": 219,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=45-45, expected_between=139..158, p=219)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:85_85",
+      "surahId": 2,
+      "fromAyah": 85,
+      "toAyah": 85,
+      "pageStart": 239,
+      "pageEnd": 239,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=85-85, expected_between=180..186, p=239)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:86_86",
+      "surahId": 2,
+      "fromAyah": 86,
+      "toAyah": 86,
+      "pageStart": 240,
+      "pageEnd": 240,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=86-86, expected_between=180..187, p=240)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:35_35",
+      "surahId": 2,
+      "fromAyah": 35,
+      "toAyah": 35,
+      "pageStart": 300,
+      "pageEnd": 300,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=35-35, expected_between=233..237, p=300)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:58_58",
+      "surahId": 2,
+      "fromAyah": 58,
+      "toAyah": 58,
+      "pageStart": 323,
+      "pageEnd": 323,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=58-58, expected_between=256..261, p=323)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:2:226_229",
+      "surahId": 2,
+      "fromAyah": 226,
+      "toAyah": 229,
+      "pageStart": 328,
+      "pageEnd": 328,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=226-229, expected_between=261..274, p=328)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:5_14",
+      "surahId": 3,
+      "fromAyah": 5,
+      "toAyah": 14,
+      "pageStart": 355,
+      "pageEnd": 355,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيتان: ١٤، ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:8_52",
+      "surahId": 3,
+      "fromAyah": 8,
+      "toAyah": 52,
+      "pageStart": 367,
+      "pageEnd": 367,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(8-52)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ٥٢-٨م')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:53_149",
+      "surahId": 3,
+      "fromAyah": 53,
+      "toAyah": 149,
+      "pageStart": 408,
+      "pageEnd": 408,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(53-149)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ١٤٩ - ٥٣')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:58_156",
+      "surahId": 3,
+      "fromAyah": 58,
+      "toAyah": 156,
+      "pageStart": 412,
+      "pageEnd": 412,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(58-156)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ١٥٦- ٥٨')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:64_159",
+      "surahId": 3,
+      "fromAyah": 64,
+      "toAyah": 159,
+      "pageStart": 414,
+      "pageEnd": 414,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(64-159)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ١٥٩ - ٦٤')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:15_169",
+      "surahId": 3,
+      "fromAyah": 15,
+      "toAyah": 169,
+      "pageStart": 418,
+      "pageEnd": 418,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(15-169)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ١٦٩ - ١٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:75_169",
+      "surahId": 3,
+      "fromAyah": 75,
+      "toAyah": 169,
+      "pageStart": 422,
+      "pageEnd": 422,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(75-169)",
+        "REVERSED_HEADER_RANGE(hdr='سورة آل عمران، الآيات: ١٦٩ - ٧٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:81_81",
+      "surahId": 3,
+      "fromAyah": 81,
+      "toAyah": 81,
+      "pageStart": 350,
+      "pageEnd": 350,
+      "anomalyReasons": [
+        "FIRST_PAGE_OUTLIER(a=81-81, next_recs_min=9, p=350)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:4_4",
+      "surahId": 3,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 369,
+      "pageEnd": 369,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=4-4, expected_between=42..64, p=369)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:7_7",
+      "surahId": 3,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 375,
+      "pageEnd": 375,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=65..82, p=375)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:8_17",
+      "surahId": 4,
+      "fromAyah": 8,
+      "toAyah": 17,
+      "pageStart": 452,
+      "pageEnd": 452,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة النساء، الآيتان: ١٧، ٨')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:9_155",
+      "surahId": 4,
+      "fromAyah": 9,
+      "toAyah": 155,
+      "pageStart": 550,
+      "pageEnd": 550,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(9-155)",
+        "REVERSED_HEADER_RANGE(hdr='سورة النساء، الآيات: ١٥٥-٩»(')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:54_155",
+      "surahId": 4,
+      "fromAyah": 54,
+      "toAyah": 155,
+      "pageStart": 551,
+      "pageEnd": 551,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(54-155)",
+        "REVERSED_HEADER_RANGE(hdr='سورة النساء، الآيات: ١٥٥-٥4')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:122_160",
+      "surahId": 4,
+      "fromAyah": 122,
+      "toAyah": 160,
+      "pageStart": 558,
+      "pageEnd": 558,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(122-160)",
+        "REVERSED_HEADER_RANGE(hdr='سورة النساء، الآيات: ١٦٠ - ١٢٢')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:5_5",
+      "surahId": 4,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 464,
+      "pageEnd": 464,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=23..32, p=464)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:9_9",
+      "surahId": 4,
+      "fromAyah": 9,
+      "toAyah": 9,
+      "pageStart": 465,
+      "pageEnd": 465,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=9-9, expected_between=23..33, p=465)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:3_3",
+      "surahId": 4,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "pageStart": 488,
+      "pageEnd": 488,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=3-3, expected_between=40..48, p=488)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:2_2",
+      "surahId": 4,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "pageStart": 527,
+      "pageEnd": 527,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=2-2, expected_between=101..109, p=527)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:91_91",
+      "surahId": 4,
+      "fromAyah": 91,
+      "toAyah": 91,
+      "pageStart": 529,
+      "pageEnd": 529,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=91-91, expected_between=101..113, p=529)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:27_27",
+      "surahId": 4,
+      "fromAyah": 27,
+      "toAyah": 27,
+      "pageStart": 538,
+      "pageEnd": 538,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=27-27, expected_between=123..134, p=538)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:4:176_176",
+      "surahId": 4,
+      "fromAyah": 176,
+      "toAyah": 176,
+      "pageStart": 547,
+      "pageEnd": 547,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=176-176, expected_between=137..159, p=547)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:5:4_41",
+      "surahId": 5,
+      "fromAyah": 4,
+      "toAyah": 41,
+      "pageStart": 620,
+      "pageEnd": 620,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(4-41)",
+        "REVERSED_HEADER_RANGE(hdr='سورة المائدة، الآيات: ٤١ - ٤ ٤')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:5:2_24",
+      "surahId": 5,
+      "fromAyah": 2,
+      "toAyah": 24,
+      "pageStart": 634,
+      "pageEnd": 634,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(2-24)",
+        "REVERSED_HEADER_RANGE(hdr='سورة المائدة، الآيات: ٢٤ -٢؟')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:5:5_5",
+      "surahId": 5,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 622,
+      "pageEnd": 622,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=38..47, p=622)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:63_95",
+      "surahId": 6,
+      "fromAyah": 63,
+      "toAyah": 95,
+      "pageStart": 689,
+      "pageEnd": 690,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(63-95)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:13_95",
+      "surahId": 6,
+      "fromAyah": 13,
+      "toAyah": 95,
+      "pageStart": 691,
+      "pageEnd": 691,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(13-95)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:9_95",
+      "surahId": 6,
+      "fromAyah": 9,
+      "toAyah": 95,
+      "pageStart": 706,
+      "pageEnd": 706,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(9-95)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنعام، الآيات: ٩٥-٩v')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:15_114",
+      "surahId": 6,
+      "fromAyah": 15,
+      "toAyah": 114,
+      "pageStart": 714,
+      "pageEnd": 714,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(15-114)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنعام، الآيتان: ١١٤، ١٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:21_116",
+      "surahId": 6,
+      "fromAyah": 21,
+      "toAyah": 116,
+      "pageStart": 715,
+      "pageEnd": 715,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(21-116)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنعام، الآيات: ١١٦ - ٢١')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:7_7",
+      "surahId": 6,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 682,
+      "pageEnd": 682,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=27..46, p=682)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:165_165",
+      "surahId": 6,
+      "fromAyah": 165,
+      "toAyah": 165,
+      "pageStart": 684,
+      "pageEnd": 684,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=165-165, expected_between=33..46, p=684)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:5_5",
+      "surahId": 6,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 687,
+      "pageEnd": 687,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=46..69, p=687)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:25_25",
+      "surahId": 6,
+      "fromAyah": 25,
+      "toAyah": 25,
+      "pageStart": 720,
+      "pageEnd": 720,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=25-25, expected_between=116..138, p=720)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:58_58",
+      "surahId": 6,
+      "fromAyah": 58,
+      "toAyah": 58,
+      "pageStart": 737,
+      "pageEnd": 737,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=58-58, expected_between=146..160, p=737)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:6:34_39",
+      "surahId": 6,
+      "fromAyah": 34,
+      "toAyah": 39,
+      "pageStart": 754,
+      "pageEnd": 754,
+      "anomalyReasons": [
+        "LAST_PAGE_REGRESSION(a=34-39, prev_recs_max=164, p=754)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:1_48",
+      "surahId": 7,
+      "fromAyah": 1,
+      "toAyah": 48,
+      "pageStart": 760,
+      "pageEnd": 760,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(1-48)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأعراف، الآيات: ٤٨-١م')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:4_52",
+      "surahId": 7,
+      "fromAyah": 4,
+      "toAyah": 52,
+      "pageStart": 761,
+      "pageEnd": 761,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(4-52)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأعراف، الآيات: ٥٢-٤م')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:22_111",
+      "surahId": 7,
+      "fromAyah": 22,
+      "toAyah": 111,
+      "pageStart": 776,
+      "pageEnd": 776,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(22-111)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأعراف، الآيات: ١١١ - ٢٢')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:59_152",
+      "surahId": 7,
+      "fromAyah": 59,
+      "toAyah": 152,
+      "pageStart": 786,
+      "pageEnd": 786,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(59-152)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأعراف، الآيات: ١٥٢-٥٩)')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:9_9",
+      "surahId": 7,
+      "fromAyah": 9,
+      "toAyah": 9,
+      "pageStart": 764,
+      "pageEnd": 764,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=9-9, expected_between=42..72, p=764)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:57_57",
+      "surahId": 7,
+      "fromAyah": 57,
+      "toAyah": 57,
+      "pageStart": 790,
+      "pageEnd": 790,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=57-57, expected_between=156..166, p=790)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:15_15",
+      "surahId": 7,
+      "fromAyah": 15,
+      "toAyah": 15,
+      "pageStart": 801,
+      "pageEnd": 801,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=15-15, expected_between=172..175, p=801)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:7:81_81",
+      "surahId": 7,
+      "fromAyah": 81,
+      "toAyah": 81,
+      "pageStart": 804,
+      "pageEnd": 804,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=81-81, expected_between=175..190, p=804)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:8:8_17",
+      "surahId": 8,
+      "fromAyah": 8,
+      "toAyah": 17,
+      "pageStart": 828,
+      "pageEnd": 828,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنفال، الآيتان: ١٧، ٨')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:8:4_43",
+      "surahId": 8,
+      "fromAyah": 4,
+      "toAyah": 43,
+      "pageStart": 845,
+      "pageEnd": 845,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(4-43)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنفال، الآيتان: ٤٣، ٤')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:8:5_74",
+      "surahId": 8,
+      "fromAyah": 5,
+      "toAyah": 74,
+      "pageStart": 858,
+      "pageEnd": 858,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(5-74)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنفال، الآيتان: ٧٤، ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:9:4_102",
+      "surahId": 9,
+      "fromAyah": 4,
+      "toAyah": 102,
+      "pageStart": 905,
+      "pageEnd": 905,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(4-102)",
+        "REVERSED_HEADER_RANGE(hdr='سورة التوبة، الآيات: ١٠٢- ٠٤')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:9:90_90",
+      "surahId": 9,
+      "fromAyah": 90,
+      "toAyah": 90,
+      "pageStart": 888,
+      "pageEnd": 888,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=90-90, expected_between=50..68, p=888)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:10:61_94",
+      "surahId": 10,
+      "fromAyah": 61,
+      "toAyah": 94,
+      "pageStart": 936,
+      "pageEnd": 936,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(61-94)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:11:21_73",
+      "surahId": 11,
+      "fromAyah": 21,
+      "toAyah": 73,
+      "pageStart": 960,
+      "pageEnd": 960,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(21-73)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:11:15_109",
+      "surahId": 11,
+      "fromAyah": 15,
+      "toAyah": 109,
+      "pageStart": 969,
+      "pageEnd": 969,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(15-109)",
+        "REVERSED_HEADER_RANGE(hdr='سورة هود، الآيات: ١٠٩ - ١٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:15:4_8",
+      "surahId": 15,
+      "fromAyah": 4,
+      "toAyah": 8,
+      "pageStart": 1744,
+      "pageEnd": 1744,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة الحجرات، الآيات: ٤-٨', p=1744)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:15:4_4",
+      "surahId": 15,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 1745,
+      "pageEnd": 1745,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة الحجرات، الآيات: ٤ـ٨', p=1745)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:15:9_10",
+      "surahId": 15,
+      "fromAyah": 9,
+      "toAyah": 10,
+      "pageStart": 1746,
+      "pageEnd": 1746,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة الحجرات، الآيتان: ٩، ١٠', p=1746)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:15:13_13",
+      "surahId": 15,
+      "fromAyah": 13,
+      "toAyah": 13,
+      "pageStart": 1751,
+      "pageEnd": 1751,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='١٧', p=1751)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:15:14_18",
+      "surahId": 15,
+      "fromAyah": 14,
+      "toAyah": 18,
+      "pageStart": 1752,
+      "pageEnd": 1752,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة الحجرات، الآيات: ١٤ -١٨', p=1752)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:16:56_92",
+      "surahId": 16,
+      "fromAyah": 56,
+      "toAyah": 92,
+      "pageStart": 1065,
+      "pageEnd": 1065,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(56-92)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:17:61_95",
+      "surahId": 17,
+      "fromAyah": 61,
+      "toAyah": 95,
+      "pageStart": 1126,
+      "pageEnd": 1126,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(61-95)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:17:90_90",
+      "surahId": 17,
+      "fromAyah": 90,
+      "toAyah": 90,
+      "pageStart": 1125,
+      "pageEnd": 1125,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=90-90, expected_between=53..81, p=1125)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:17:5_5",
+      "surahId": 17,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 1142,
+      "pageEnd": 1142,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=94..105, p=1142)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:18:1_37",
+      "surahId": 18,
+      "fromAyah": 1,
+      "toAyah": 37,
+      "pageStart": 1155,
+      "pageEnd": 1155,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(1-37)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الكهف، الآيات: ٣٧ - ١')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:18:57_95",
+      "surahId": 18,
+      "fromAyah": 57,
+      "toAyah": 95,
+      "pageStart": 1162,
+      "pageEnd": 1162,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(57-95)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:18:7_7",
+      "surahId": 18,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 1163,
+      "pageEnd": 1164,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=51..79, p=1163)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:19:5_64",
+      "surahId": 19,
+      "fromAyah": 5,
+      "toAyah": 64,
+      "pageStart": 1195,
+      "pageEnd": 1195,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(5-64)",
+        "REVERSED_HEADER_RANGE(hdr='سورة مريم، الآيتان: ٦٤، ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:19:4_4",
+      "surahId": 19,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 1191,
+      "pageEnd": 1191,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=4-4, expected_between=41..63, p=1191)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:19:9_9",
+      "surahId": 19,
+      "fromAyah": 9,
+      "toAyah": 9,
+      "pageStart": 1192,
+      "pageEnd": 1192,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=9-9, expected_between=41..70, p=1192)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:19:42_48",
+      "surahId": 19,
+      "fromAyah": 42,
+      "toAyah": 48,
+      "pageStart": 1204,
+      "pageEnd": 1204,
+      "anomalyReasons": [
+        "LAST_PAGE_REGRESSION(a=42-48, prev_recs_max=96, p=1204)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:21:9_95",
+      "surahId": 21,
+      "fromAyah": 9,
+      "toAyah": 95,
+      "pageStart": 1252,
+      "pageEnd": 1252,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(9-95)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأنبياء، الآيات: ٩٥-٩v')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:21:7_7",
+      "surahId": 21,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 1240,
+      "pageEnd": 1240,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=41..82, p=1240)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:21:1_1",
+      "surahId": 21,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "pageStart": 1256,
+      "pageEnd": 1256,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=1-1, expected_between=98..112, p=1256)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:22:4_49",
+      "surahId": 22,
+      "fromAyah": 4,
+      "toAyah": 49,
+      "pageStart": 1282,
+      "pageEnd": 1282,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(4-49)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الحج، الآيات: ٤٩-٤ه')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:22:5_5",
+      "surahId": 22,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 1269,
+      "pageEnd": 1269,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=23..29, p=1269)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:22:3_3",
+      "surahId": 22,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "pageStart": 1276,
+      "pageEnd": 1276,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=3-3, expected_between=34..40, p=1276)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:23:1_1",
+      "surahId": 23,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "pageStart": 1297,
+      "pageEnd": 1297,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=1-1, expected_between=18..75, p=1297)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:23:7_7",
+      "surahId": 23,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 1298,
+      "pageEnd": 1298,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=18..83, p=1298)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:24:21_21",
+      "surahId": 24,
+      "fromAyah": 21,
+      "toAyah": 21,
+      "pageStart": 1347,
+      "pageEnd": 1347,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=21-21, expected_between=56..64, p=1347)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:25:28_71",
+      "surahId": 25,
+      "fromAyah": 28,
+      "toAyah": 71,
+      "pageStart": 1366,
+      "pageEnd": 1366,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(28-71)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:25:77_77",
+      "surahId": 25,
+      "fromAyah": 77,
+      "toAyah": 77,
+      "pageStart": 1361,
+      "pageEnd": 1361,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=77-77, expected_between=35..71, p=1361)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:25:21_27",
+      "surahId": 25,
+      "fromAyah": 21,
+      "toAyah": 27,
+      "pageStart": 1364,
+      "pageEnd": 1364,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=21-27, expected_between=61..71, p=1364)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:25:5_5",
+      "surahId": 25,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 1368,
+      "pageEnd": 1368,
+      "anomalyReasons": [
+        "LAST_PAGE_REGRESSION(a=5-5, prev_recs_max=72, p=1368)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:26:141_199",
+      "surahId": 26,
+      "fromAyah": 141,
+      "toAyah": 199,
+      "pageStart": 1379,
+      "pageEnd": 1379,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(141-199)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:26:5_5",
+      "surahId": 26,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 1377,
+      "pageEnd": 1377,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=78..180, p=1377)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:27:62_91",
+      "surahId": 27,
+      "fromAyah": 62,
+      "toAyah": 91,
+      "pageStart": 1401,
+      "pageEnd": 1401,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(62-91)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:27:63_93",
+      "surahId": 27,
+      "fromAyah": 63,
+      "toAyah": 93,
+      "pageStart": 1403,
+      "pageEnd": 1403,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(63-93)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:28:8_8",
+      "surahId": 28,
+      "fromAyah": 8,
+      "toAyah": 8,
+      "pageStart": 1422,
+      "pageEnd": 1422,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=8-8, expected_between=52..80, p=1422)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:28:88_88",
+      "surahId": 28,
+      "fromAyah": 88,
+      "toAyah": 88,
+      "pageStart": 1423,
+      "pageEnd": 1423,
+      "anomalyReasons": [
+        "DIGIT_SPIKE_OUTLIER(a=88-88, expected_between=52..80, p=1423)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:29:5_19",
+      "surahId": 29,
+      "fromAyah": 5,
+      "toAyah": 19,
+      "pageStart": 1432,
+      "pageEnd": 1432,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة العنكبوت، الآيات: ١٩- ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:30:5_22",
+      "surahId": 30,
+      "fromAyah": 5,
+      "toAyah": 22,
+      "pageStart": 1450,
+      "pageEnd": 1450,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة الروم، الآيات: ٢٢- ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:30:4_4",
+      "surahId": 30,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 1458,
+      "pageEnd": 1458,
+      "anomalyReasons": [
+        "LAST_PAGE_REGRESSION(a=4-4, prev_recs_max=52, p=1458)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:33:7_72",
+      "surahId": 33,
+      "fromAyah": 7,
+      "toAyah": 72,
+      "pageStart": 1530,
+      "pageEnd": 1530,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(7-72)",
+        "REVERSED_HEADER_RANGE(hdr='سورة الأحزاب، الآيتان: ٧٢، ٧')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:33:1_9",
+      "surahId": 33,
+      "fromAyah": 1,
+      "toAyah": 9,
+      "pageStart": 1531,
+      "pageEnd": 1531,
+      "anomalyReasons": [
+        "LAST_PAGE_REGRESSION(a=1-9, prev_recs_max=72, p=1531)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:34:1_1",
+      "surahId": 34,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "pageStart": 1543,
+      "pageEnd": 1543,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=1-1, expected_between=18..45, p=1543)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:36:4_4",
+      "surahId": 36,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 1571,
+      "pageEnd": 1571,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=4-4, expected_between=37..70, p=1571)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:36:5_5",
+      "surahId": 36,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "pageStart": 1572,
+      "pageEnd": 1572,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=5-5, expected_between=37..80, p=1572)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:37:50_91",
+      "surahId": 37,
+      "fromAyah": 50,
+      "toAyah": 91,
+      "pageStart": 1584,
+      "pageEnd": 1585,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(50-91)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:38:45_88",
+      "surahId": 38,
+      "fromAyah": 45,
+      "toAyah": 88,
+      "pageStart": 1611,
+      "pageEnd": 1611,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(45-88)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:40:8_61",
+      "surahId": 40,
+      "fromAyah": 8,
+      "toAyah": 61,
+      "pageStart": 1647,
+      "pageEnd": 1647,
+      "anomalyReasons": [
+        "BOGUS_WIDE_RANGE(8-61)",
+        "REVERSED_HEADER_RANGE(hdr='سورة غافر، الآيات: ٦١ -٨؟')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:43:89_89",
+      "surahId": 43,
+      "fromAyah": 89,
+      "toAyah": 89,
+      "pageStart": 1677,
+      "pageEnd": 1677,
+      "anomalyReasons": [
+        "FIRST_PAGE_OUTLIER(a=89-89, next_recs_min=20, p=1677)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:43:7_7",
+      "surahId": 43,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 1684,
+      "pageEnd": 1684,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=7-7, expected_between=46..89, p=1684)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:50:9_23",
+      "surahId": 50,
+      "fromAyah": 9,
+      "toAyah": 23,
+      "pageStart": 1758,
+      "pageEnd": 1758,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة ق، الآيات: ٢٣ - ٩')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:50:1_9",
+      "surahId": 50,
+      "fromAyah": 1,
+      "toAyah": 9,
+      "pageStart": 2041,
+      "pageEnd": 2041,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة قل يا أيها الكافرون، الآيات: ١ -٩', p=2041)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:50:1_3",
+      "surahId": 50,
+      "fromAyah": 1,
+      "toAyah": 3,
+      "pageStart": 2042,
+      "pageEnd": 2042,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة إذا جاء نصر الله، الآيات: ١ - ٣', p=2042)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:52:3_29",
+      "surahId": 52,
+      "fromAyah": 3,
+      "toAyah": 29,
+      "pageStart": 1772,
+      "pageEnd": 1772,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة الطور، الآيات: ٢٩ - ٣')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:56:4_27",
+      "surahId": 56,
+      "fromAyah": 4,
+      "toAyah": 27,
+      "pageStart": 1812,
+      "pageEnd": 1812,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة الواقعة، الآيات: ٢٧- ٤')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:57:9_9",
+      "surahId": 57,
+      "fromAyah": 9,
+      "toAyah": 9,
+      "pageStart": 1896,
+      "pageEnd": 1896,
+      "anomalyReasons": [
+        "WRONG_SURAH(hdr='سورة التحريم، الآيات: ٠٩ ١٢', p=1896)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:69:1_7",
+      "surahId": 69,
+      "fromAyah": 1,
+      "toAyah": 7,
+      "pageStart": 1917,
+      "pageEnd": 1917,
+      "anomalyReasons": [
+        "DIGIT_DROP_REGRESSION(a=1-7, expected_between=19..35, p=1917)"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:75:5_16",
+      "surahId": 75,
+      "fromAyah": 5,
+      "toAyah": 16,
+      "pageStart": 1942,
+      "pageEnd": 1942,
+      "anomalyReasons": [
+        "REVERSED_HEADER_RANGE(hdr='سورة القامة، الآيات: ١٦ - ٥')"
+      ],
+      "status": "needs_review_quarantined",
+      "quarantineStage": 1,
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED"
+    },
+    {
+      "id": "ibn-kathir:3:9_9",
+      "surahId": 3,
+      "fromAyah": 9,
+      "toAyah": 9,
+      "pageStart": 371,
+      "pageEnd": 371,
+      "anomalyReasons": [
+        "WRONG_AYAH_RANGE_STAGE2",
+        "PARTIAL_MUBAHALAH_CONTINUATION"
+      ],
+      "reasonDetail": "P371 contains middle of 3:59-63 (Mubahalah / Najran delegation) starting before P370; 3:9 is already covered by 3:1_9.",
+      "status": "quarantined_stage2",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:3:149_149",
+      "surahId": 3,
+      "fromAyah": 149,
+      "toAyah": 149,
+      "pageStart": 406,
+      "pageEnd": 406,
+      "anomalyReasons": [
+        "DUPLICATE_CONTINUATION_FRAGMENT_STAGE2"
+      ],
+      "reasonDetail": "P406 is an overlapping continuation slice already inside 3:149_153 (P405-408).",
+      "status": "quarantined_stage2",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:4:154_155",
+      "surahId": 4,
+      "fromAyah": 154,
+      "toAyah": 155,
+      "pageStart": 552,
+      "pageEnd": 552,
+      "anomalyReasons": [
+        "WRONG_AYAH_RANGE_STAGE2",
+        "DUPLICATE_CONTINUATION_FRAGMENT_STAGE2"
+      ],
+      "reasonDetail": "P552 is a mislabeled continuation fragment of 4:155_159 (P549-553).",
+      "status": "quarantined_stage2",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:67:8_12",
+      "surahId": 67,
+      "fromAyah": 8,
+      "toAyah": 12,
+      "pageStart": 1905,
+      "pageEnd": 1905,
+      "anomalyReasons": [
+        "WRONG_SURAH_MAPPING_STAGE2",
+        "DUPLICATE_CONTINUATION_FRAGMENT_STAGE2"
+      ],
+      "reasonDetail": "P1905 is Surah 68 (Al-Qalam 68:10-16) continuation after Stage-1 verified 68:8_16, falsely mapped to 67:8-12 (already covered by 67:6_15).",
+      "status": "quarantined_stage2",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:108:1_1",
+      "surahId": 108,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "pageStart": 2039,
+      "pageEnd": 2039,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:108:1_3.",
+      "consolidatedIntoId": "ibn-kathir:108:1_3",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:19:7_7",
+      "surahId": 19,
+      "fromAyah": 7,
+      "toAyah": 7,
+      "pageStart": 1179,
+      "pageEnd": 1179,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:19:7_11.",
+      "consolidatedIntoId": "ibn-kathir:19:7_11",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:20:36_36",
+      "surahId": 20,
+      "fromAyah": 36,
+      "toAyah": 36,
+      "pageStart": 1214,
+      "pageEnd": 1214,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:20:36_39.",
+      "consolidatedIntoId": "ibn-kathir:20:36_39",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:24:4_4",
+      "surahId": 24,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "pageStart": 1315,
+      "pageEnd": 1315,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:24:4_10.",
+      "consolidatedIntoId": "ibn-kathir:24:4_10",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:5:90_90",
+      "surahId": 5,
+      "fromAyah": 90,
+      "toAyah": 90,
+      "pageStart": 650,
+      "pageEnd": 650,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:5:90_93.",
+      "consolidatedIntoId": "ibn-kathir:5:90_93",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:75:1_1",
+      "surahId": 75,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "pageStart": 1941,
+      "pageEnd": 1941,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:75:1_15.",
+      "consolidatedIntoId": "ibn-kathir:75:1_15",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:8:61_75",
+      "surahId": 8,
+      "fromAyah": 61,
+      "toAyah": 75,
+      "pageStart": 851,
+      "pageEnd": 851,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:8:61_63.",
+      "consolidatedIntoId": "ibn-kathir:8:61_63",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    },
+    {
+      "id": "ibn-kathir:90:1_10",
+      "surahId": 90,
+      "fromAyah": 1,
+      "toAyah": 10,
+      "pageStart": 1999,
+      "pageEnd": 1999,
+      "anomalyReasons": [
+        "CONSOLIDATED_DUPLICATE_STAGE2"
+      ],
+      "reasonDetail": "Truncated/overlapping duplicate consolidated into ibn-kathir:91:1_15.",
+      "consolidatedIntoId": "ibn-kathir:91:1_15",
+      "status": "quarantined_duplicate_consolidated",
+      "verificationStatus": "quarantined",
+      "qualityTier": "QUARANTINED",
+      "quarantineStage": 2
+    }
+  ]
+}

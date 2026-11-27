@@ -103,7 +103,13 @@ export async function openDatabase(
       }
     };
 
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => {
+        db.close();
+      };
+      resolve(db);
+    };
     request.onerror = () => reject(request.error || new Error('Failed to open IndexedDB database.'));
     request.onblocked = () => {
       console.warn('[IndexedDB] Database open blocked by another tab or active connection.');

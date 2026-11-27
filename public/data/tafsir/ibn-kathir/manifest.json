@@ -1,0 +1,720 @@
+{
+  "packageId": "ibn-kathir-v1",
+  "sourceId": "ibn-kathir",
+  "version": "1.2.0",
+  "nameAr": "تفسير القرآن العظيم (ابن كثير)",
+  "nameEn": "Tafsir al-Qur'an al-'Azim (Ibn Kathir)",
+  "titleAr": "تفسير القرآن العظيم (ابن كثير)",
+  "titleEn": "Tafsir al-Qur'an al-'Azim (Ibn Kathir)",
+  "authorAr": "الإمام الحافظ عماد الدين أبو الفداء إسماعيل بن كثير القرشي الدمشقي",
+  "authorEn": "Imam Ibn Kathir",
+  "authorDeathHijri": 774,
+  "edition": "Dar Ibn Hazm / verified digital edition",
+  "licenseType": "Public Islamic Scholarly Heritage (Authorized for Local Study)",
+  "totalSurahs": 114,
+  "generatedAt": "2026-11-25",
+  "correctionLayerStage1Applied": true,
+  "correctionLayerStage2Applied": true,
+  "stage1ManuallyVerifiedCorrectedRecords": 24,
+  "stage2ManuallyVerifiedCorrectedRecords": 54,
+  "totalVerifiedRecords": 1071,
+  "excludedNeedsReviewRecords": 157,
+  "totalSizeBytes": 9958139,
+  "verifiedAyahsCovered": 4653,
+  "totalCanonicalAyahs": 6236,
+  "coveragePercent": 74.62,
+  "qualityTiers": {
+    "sourceVerifiedRecords": 78,
+    "structurallyCheckedRecords": 993,
+    "quarantinedRecords": 157,
+    "uniqueAyahsSourceVerified": 449,
+    "uniqueAyahsStructurallyCheckedOnly": 4204,
+    "totalUniqueAyahsCovered": 4653
+  },
+  "surahPackages": {
+    "1": {
+      "file": "surahs/surah_001.json",
+      "recordCount": 7,
+      "sha256": "429a282da47abb9bd6f2193051001f7898d3300d095450e31d04c43d2b74a7a2",
+      "sizeBytes": 106960
+    },
+    "2": {
+      "file": "surahs/surah_002.json",
+      "recordCount": 120,
+      "sha256": "908b5eb1118fc7d4e95fc1123da01e3b7b3ef875c0358fa8ac6240a57ab42c44",
+      "sizeBytes": 1254011
+    },
+    "3": {
+      "file": "surahs/surah_003.json",
+      "recordCount": 40,
+      "sha256": "58d0321abf896efcdd24a0edece4135bf85bf82b490ef11e19ca4759e4d7ecbb",
+      "sizeBytes": 415475
+    },
+    "4": {
+      "file": "surahs/surah_004.json",
+      "recordCount": 48,
+      "sha256": "2dbb4c63b281342dec0f80320f634c9511946c4aceb24403765ad420e4ad0127",
+      "sizeBytes": 556930
+    },
+    "5": {
+      "file": "surahs/surah_005.json",
+      "recordCount": 38,
+      "sha256": "3dc1b51014b57053e6eb9943a78ae1116cc13444340e40d8e62738074f015e53",
+      "sizeBytes": 544324
+    },
+    "6": {
+      "file": "surahs/surah_006.json",
+      "recordCount": 36,
+      "sha256": "1c9e1f1be688e22220a8d1ea2888a4fcf94eb1cf7f5f6faa9816b385f47592c1",
+      "sizeBytes": 333182
+    },
+    "7": {
+      "file": "surahs/surah_007.json",
+      "recordCount": 41,
+      "sha256": "588734afff2b09e3dde9895febc47d0690b142910927faff5f653fc427f76ebe",
+      "sizeBytes": 382641
+    },
+    "8": {
+      "file": "surahs/surah_008.json",
+      "recordCount": 22,
+      "sha256": "9318043ffaf77db35e41b6db00ba9d1dde9c6e18872d16a75a12747af1b3b709",
+      "sizeBytes": 220907
+    },
+    "9": {
+      "file": "surahs/surah_009.json",
+      "recordCount": 34,
+      "sha256": "a15b7c4e06873d43b1942962a7e6cc24212bc11d6b77bc57b6561f5216987fea",
+      "sizeBytes": 306105
+    },
+    "10": {
+      "file": "surahs/surah_010.json",
+      "recordCount": 21,
+      "sha256": "9fca8ec8915509ceef331bcb5ea92ba2ed439836d8c04473f15546fb38ef562f",
+      "sizeBytes": 149039
+    },
+    "11": {
+      "file": "surahs/surah_011.json",
+      "recordCount": 21,
+      "sha256": "a522f0e3726d8c1003c9c56e7907c3ec27663df48711c6eb801923855d433091",
+      "sizeBytes": 159493
+    },
+    "12": {
+      "file": "surahs/surah_012.json",
+      "recordCount": 18,
+      "sha256": "ac8fb4218b12d34c197aa291e07febfc7eda7ed108c332c454899f2dd01d55be",
+      "sizeBytes": 149750
+    },
+    "13": {
+      "file": "surahs/surah_013.json",
+      "recordCount": 16,
+      "sha256": "f6b0e558402b38b5632235209af149ad149d9ef12c36dab108413932535840ed",
+      "sizeBytes": 123346
+    },
+    "14": {
+      "file": "surahs/surah_014.json",
+      "recordCount": 14,
+      "sha256": "d7ce812c584b79a5f8bc3d15ef2ac992521a6c8ba9a23aba57e652509131a130",
+      "sizeBytes": 110988
+    },
+    "15": {
+      "file": "surahs/surah_015.json",
+      "recordCount": 6,
+      "sha256": "69b16f27fb98381cfb74dc24c2f2821c272daa63c3b0d49564a5c2ea0c9cdb73",
+      "sizeBytes": 50373
+    },
+    "16": {
+      "file": "surahs/surah_016.json",
+      "recordCount": 20,
+      "sha256": "5b1fa277ccd7f435dc0edc62848338991158017430602c3aedd07c1ca8e8718d",
+      "sizeBytes": 143136
+    },
+    "17": {
+      "file": "surahs/surah_017.json",
+      "recordCount": 23,
+      "sha256": "4e67e98a9080bef71316fe80f4b42f64274fb742d3668bff71e23a0211a60999",
+      "sizeBytes": 202936
+    },
+    "18": {
+      "file": "surahs/surah_018.json",
+      "recordCount": 23,
+      "sha256": "d209d00eb7bba1b63f1b9267b49f58da613e5c825111a07bd24cac711782dcda",
+      "sizeBytes": 174109
+    },
+    "19": {
+      "file": "surahs/surah_019.json",
+      "recordCount": 17,
+      "sha256": "3001b361c183439327579b7b2c500a8d636c969a9bbb769a35130f8b347277ca",
+      "sizeBytes": 130222
+    },
+    "20": {
+      "file": "surahs/surah_020.json",
+      "recordCount": 18,
+      "sha256": "ab6f7cd1c49347e3e9e33b43c5d5ebb4edad85bdabcc8f51d136b1e62bc1bec1",
+      "sizeBytes": 165300
+    },
+    "21": {
+      "file": "surahs/surah_021.json",
+      "recordCount": 19,
+      "sha256": "8eb61d1d67e8e86f9f77a9222fc98f0e244c7c0edbb34383b6f6bbc19237ac08",
+      "sizeBytes": 140369
+    },
+    "22": {
+      "file": "surahs/surah_022.json",
+      "recordCount": 20,
+      "sha256": "009aa719e387298ca4a8392c8e6d33c5b95805348719bb028f9040a4ceb3cd03",
+      "sizeBytes": 145507
+    },
+    "23": {
+      "file": "surahs/surah_023.json",
+      "recordCount": 12,
+      "sha256": "80b4d9d0d2ba05a7a9a11fde89cc42ca94b05f4d1020a812c1f9baaec084d852",
+      "sizeBytes": 98257
+    },
+    "24": {
+      "file": "surahs/surah_024.json",
+      "recordCount": 21,
+      "sha256": "d27f42eea9b159b78df14b9ebed848de254eb1b915f1f0638971e93a16cad9e8",
+      "sizeBytes": 261461
+    },
+    "25": {
+      "file": "surahs/surah_025.json",
+      "recordCount": 11,
+      "sha256": "9b8a642d2d023f1cc5f1e8066c727ff012f91c6247cd80f37e652e1f68e3852a",
+      "sizeBytes": 87451
+    },
+    "26": {
+      "file": "surahs/surah_026.json",
+      "recordCount": 15,
+      "sha256": "e383c89bf29948d27ab2dee78043f95319e57fda5298cb15ade11019ae10b86d",
+      "sizeBytes": 125760
+    },
+    "27": {
+      "file": "surahs/surah_027.json",
+      "recordCount": 15,
+      "sha256": "58cd9817d5411e5258425ac4689eba8411e53d6da7b1d4c0efb34ebcac5a0b1c",
+      "sizeBytes": 112378
+    },
+    "28": {
+      "file": "surahs/surah_028.json",
+      "recordCount": 13,
+      "sha256": "9af5e83229a977d91efed5d716fb35974d0789e5967237113a2d40830ddc5179",
+      "sizeBytes": 102409
+    },
+    "29": {
+      "file": "surahs/surah_029.json",
+      "recordCount": 12,
+      "sha256": "bb65802b1b079ee228cd332412c443885ac18792f1f014152e22b1176b732cc0",
+      "sizeBytes": 95447
+    },
+    "30": {
+      "file": "surahs/surah_030.json",
+      "recordCount": 9,
+      "sha256": "543e32144321a48a7e395228999a40e4b5cf8af9d128d0e013cdda1ec1a940de",
+      "sizeBytes": 89194
+    },
+    "31": {
+      "file": "surahs/surah_031.json",
+      "recordCount": 9,
+      "sha256": "4d4585468ab592c2c9481a53e04ac08432ad2b0c869f44f952001612eb0de614",
+      "sizeBytes": 79614
+    },
+    "32": {
+      "file": "surahs/surah_032.json",
+      "recordCount": 4,
+      "sha256": "ee56307f480da24aa6282fcdf86a1690b9083e1ea651b78180311d0af6893f0b",
+      "sizeBytes": 42189
+    },
+    "33": {
+      "file": "surahs/surah_033.json",
+      "recordCount": 26,
+      "sha256": "d378e9bd000082e7c46970fdfa72567610ff6a830035e7371bc2802408e5d055",
+      "sizeBytes": 255809
+    },
+    "34": {
+      "file": "surahs/surah_034.json",
+      "recordCount": 9,
+      "sha256": "20d93e17107c3aba969589f3dddb07e46293bb9734c11e3f624327ab4657b063",
+      "sizeBytes": 74617
+    },
+    "35": {
+      "file": "surahs/surah_035.json",
+      "recordCount": 9,
+      "sha256": "c61181315de85fb86e1dd00ad7399cfbc7efaf47f6f811942580d24f2db57138",
+      "sizeBytes": 73943
+    },
+    "36": {
+      "file": "surahs/surah_036.json",
+      "recordCount": 10,
+      "sha256": "bcb46408bf720ea278635eb78a7023429efce6fc9ebb574d75241fed920f1b4c",
+      "sizeBytes": 83286
+    },
+    "37": {
+      "file": "surahs/surah_037.json",
+      "recordCount": 14,
+      "sha256": "419f19bb0fd19249cd27d43a3acd5425c7ce0bf2a4cceff36ca8144c0fdb817f",
+      "sizeBytes": 119148
+    },
+    "38": {
+      "file": "surahs/surah_038.json",
+      "recordCount": 10,
+      "sha256": "731b25b64d5e0c84039c03438496204ed4b585663e6203ceec367fd29dccc051",
+      "sizeBytes": 81489
+    },
+    "39": {
+      "file": "surahs/surah_039.json",
+      "recordCount": 13,
+      "sha256": "251ae735d9f18bbf2fd1f8e6241e81ed8128dc8ce1fc2396707c66d0428ed764",
+      "sizeBytes": 102807
+    },
+    "40": {
+      "file": "surahs/surah_040.json",
+      "recordCount": 12,
+      "sha256": "e7b11df9c57c8ffdef6a468af27c7b26efcc9209bc2c81b8632bf5a1f03105bf",
+      "sizeBytes": 86619
+    },
+    "41": {
+      "file": "surahs/surah_041.json",
+      "recordCount": 9,
+      "sha256": "6b7d922764a1610db90069aef2a22083837a2d0a7281fce3785d33878a9d76d0",
+      "sizeBytes": 74629
+    },
+    "42": {
+      "file": "surahs/surah_042.json",
+      "recordCount": 11,
+      "sha256": "a446255ed84160d831562237f0410d6f71e7685eb1bcf6d9a4e447c1e0157aa3",
+      "sizeBytes": 85975
+    },
+    "43": {
+      "file": "surahs/surah_043.json",
+      "recordCount": 6,
+      "sha256": "ab28753e47e9862c45b5d3810978127d6e671c0cbc7cdd4620538655bb6cd373",
+      "sizeBytes": 43151
+    },
+    "44": {
+      "file": "surahs/surah_044.json",
+      "recordCount": 5,
+      "sha256": "1cb11c42aa9a4bb482b64e1d7a08d4241d87fa1048c1912cff0394a964f399e9",
+      "sizeBytes": 42618
+    },
+    "45": {
+      "file": "surahs/surah_045.json",
+      "recordCount": 3,
+      "sha256": "137e93faf492eb84b9a392f4ac7cb2077e0ada429816e78ee350b57260aa3a94",
+      "sizeBytes": 22192
+    },
+    "46": {
+      "file": "surahs/surah_046.json",
+      "recordCount": 6,
+      "sha256": "7fa84cf49b408dacc6c00388d4b65fb390e48cf22a952071599704e8cd79d43f",
+      "sizeBytes": 57963
+    },
+    "47": {
+      "file": "surahs/surah_047.json",
+      "recordCount": 8,
+      "sha256": "d018b784f871224027e3b95e4358107e261bbac9ff1ca4fea701fd7b84844304",
+      "sizeBytes": 64903
+    },
+    "48": {
+      "file": "surahs/surah_048.json",
+      "recordCount": 10,
+      "sha256": "253b8244d517106a73f5d6de2fa6d935325e4ba54e20100e916f1954a4b3f7e0",
+      "sizeBytes": 103564
+    },
+    "49": {
+      "file": "surahs/surah_049.json",
+      "recordCount": 0,
+      "sha256": "c44615b4b2bcd02b83b772ad1f0780e48f6ba64fb28c134a9bc4e162a315e9d5",
+      "sizeBytes": 116
+    },
+    "50": {
+      "file": "surahs/surah_050.json",
+      "recordCount": 6,
+      "sha256": "71916777283cdfc3f73332b56d9d0fdbb8517ba499f7d7223b929478c0b0eb3f",
+      "sizeBytes": 51494
+    },
+    "51": {
+      "file": "surahs/surah_051.json",
+      "recordCount": 4,
+      "sha256": "39737b6177319cb49c210999433490739958475a30c5ed03bdee08a37913cf74",
+      "sizeBytes": 27821
+    },
+    "52": {
+      "file": "surahs/surah_052.json",
+      "recordCount": 4,
+      "sha256": "47b40ce8fe79992bcccbc132976c2e06ce9e0eac18f9b6fa0461f86847706dba",
+      "sizeBytes": 42253
+    },
+    "53": {
+      "file": "surahs/surah_053.json",
+      "recordCount": 6,
+      "sha256": "c9309cca1dc05d56b7dfc5636c9c2aa49f05375eb16f867f0ce4a90cd041eae7",
+      "sizeBytes": 84962
+    },
+    "54": {
+      "file": "surahs/surah_054.json",
+      "recordCount": 6,
+      "sha256": "02144da07f13ea4caf74106212a7636179a5184ed83868dd5731aa995f4863b8",
+      "sizeBytes": 44087
+    },
+    "55": {
+      "file": "surahs/surah_055.json",
+      "recordCount": 7,
+      "sha256": "68c29e4ac3ed3de56bcaa141535b7fbfc68234ab70014529ed6b19965866dcfd",
+      "sizeBytes": 56471
+    },
+    "56": {
+      "file": "surahs/surah_056.json",
+      "recordCount": 10,
+      "sha256": "9a784c6e0ba92cefadf21ab9df9aeb36f46d460e397d7b2c5103118829a836b6",
+      "sizeBytes": 79193
+    },
+    "57": {
+      "file": "surahs/surah_057.json",
+      "recordCount": 7,
+      "sha256": "9db80432e7cb812a630289d864b5561645b2f082e18c50f2d8cc146260077912",
+      "sizeBytes": 80138
+    },
+    "58": {
+      "file": "surahs/surah_058.json",
+      "recordCount": 4,
+      "sha256": "59468d141c86a6b4bfacc9c70dfc1dc541cc019bbad96cc6cc7fddf3bfedb5d3",
+      "sizeBytes": 30175
+    },
+    "59": {
+      "file": "surahs/surah_059.json",
+      "recordCount": 7,
+      "sha256": "713ba56f09e774feef4ad0dd21793be1b11ab1d1777c442ea2891e6831c527dc",
+      "sizeBytes": 73956
+    },
+    "60": {
+      "file": "surahs/surah_060.json",
+      "recordCount": 6,
+      "sha256": "9c111c28c14b74214f760a174e6c67178880b274c11191075dce15e5a92bf3b1",
+      "sizeBytes": 44822
+    },
+    "61": {
+      "file": "surahs/surah_061.json",
+      "recordCount": 2,
+      "sha256": "8d183a13435d93ae0d8365632236f952823ea870e57cbc4405462b06a335fb1a",
+      "sizeBytes": 13845
+    },
+    "62": {
+      "file": "surahs/surah_062.json",
+      "recordCount": 3,
+      "sha256": "d03a6917a63d779538de2aa17c0462d73861a1b04bc35e003ab965dae25245c3",
+      "sizeBytes": 22519
+    },
+    "63": {
+      "file": "surahs/surah_063.json",
+      "recordCount": 2,
+      "sha256": "e83c8963c6066c2d621b8a4af659a6a99d5afa5556c4fcc428053924d151e3a4",
+      "sizeBytes": 14127
+    },
+    "64": {
+      "file": "surahs/surah_064.json",
+      "recordCount": 3,
+      "sha256": "403abc63a17a43882bdeaecafb0135b6cb9416e85ab7ef6c38dcb4bf63d4cdf5",
+      "sizeBytes": 20871
+    },
+    "65": {
+      "file": "surahs/surah_065.json",
+      "recordCount": 4,
+      "sha256": "67dd0e127c1911d298cd4c4dcf086eb24eb152ae325c6818e8e9078aa3735328",
+      "sizeBytes": 29513
+    },
+    "66": {
+      "file": "surahs/surah_066.json",
+      "recordCount": 2,
+      "sha256": "c3ea1c645c9871a5833b3857eed1c178ca7292ce72c40ad1a558df808424734a",
+      "sizeBytes": 44007
+    },
+    "67": {
+      "file": "surahs/surah_067.json",
+      "recordCount": 3,
+      "sha256": "9bbece2cc3b5fa2d4d71bf228126bcf089133809cbfb16bc965abc3db818d97b",
+      "sizeBytes": 22286
+    },
+    "68": {
+      "file": "surahs/surah_068.json",
+      "recordCount": 4,
+      "sha256": "a58b997b63d3795b8f747dbcbfbc4600806b8b0c967c30e9e10cc066a2b91c57",
+      "sizeBytes": 35284
+    },
+    "69": {
+      "file": "surahs/surah_069.json",
+      "recordCount": 4,
+      "sha256": "cfbd9120a0dcc99240b2d434bf0c46414b9e2f7c091bba797efa4a1f2b723c53",
+      "sizeBytes": 33028
+    },
+    "70": {
+      "file": "surahs/surah_070.json",
+      "recordCount": 4,
+      "sha256": "95c22e6205da0fe8b7edcebc0d83131737f31564a4136e8b2674e8a8779c3d7a",
+      "sizeBytes": 38613
+    },
+    "71": {
+      "file": "surahs/surah_071.json",
+      "recordCount": 1,
+      "sha256": "69b74ad5c0a2779f641e161e425262add5f61361b6cc337b401ac4e441f1a828",
+      "sizeBytes": 13246
+    },
+    "72": {
+      "file": "surahs/surah_072.json",
+      "recordCount": 4,
+      "sha256": "c94b758ba6f74e5c744c402013157e6907f82ee7840e5c57cac731512e79b542",
+      "sizeBytes": 28464
+    },
+    "73": {
+      "file": "surahs/surah_073.json",
+      "recordCount": 4,
+      "sha256": "c54af3799c60fdf37832f608b22664ae3acc99c16fc6387dc4c8c1cd564097b8",
+      "sizeBytes": 29267
+    },
+    "74": {
+      "file": "surahs/surah_074.json",
+      "recordCount": 4,
+      "sha256": "cfc17d8709da029a5d7a6a890bd628a1f7c03e9aea7ff8b5cd97bd687c094b14",
+      "sizeBytes": 33178
+    },
+    "75": {
+      "file": "surahs/surah_075.json",
+      "recordCount": 3,
+      "sha256": "e35ae29ce947eb4680be42d85fc3a660a3373bdf94bc6a09e4b2135968799bd4",
+      "sizeBytes": 26083
+    },
+    "76": {
+      "file": "surahs/surah_076.json",
+      "recordCount": 4,
+      "sha256": "32ce52e1fafd06d963c9768a3a4fed11ccb8ce064ea7d3d6bd2738ec484bdbe6",
+      "sizeBytes": 28045
+    },
+    "77": {
+      "file": "surahs/surah_077.json",
+      "recordCount": 1,
+      "sha256": "d06983229f4aee42832d9675fef60404537db7de8ff78b7afcb00b4deb12d01e",
+      "sizeBytes": 6290
+    },
+    "78": {
+      "file": "surahs/surah_078.json",
+      "recordCount": 3,
+      "sha256": "632a722feae16a29e1be1175f44b94a0a133b56cb2f654b5b170e7d926906360",
+      "sizeBytes": 20076
+    },
+    "79": {
+      "file": "surahs/surah_079.json",
+      "recordCount": 3,
+      "sha256": "59122febb61e91fa87e8881a8474675c41b2fc73454008fc20d3bfcde598acb3",
+      "sizeBytes": 19724
+    },
+    "80": {
+      "file": "surahs/surah_080.json",
+      "recordCount": 3,
+      "sha256": "b3eb10e6acdb4407dac8b6d48cfe3cdc8ca6497e1ab136699f1a80520e0d8f23",
+      "sizeBytes": 25817
+    },
+    "81": {
+      "file": "surahs/surah_081.json",
+      "recordCount": 3,
+      "sha256": "56e71efd8b6bce34c19c4af98f15dbe80f77c286512bace16d98dcf8d2ad6931",
+      "sizeBytes": 27416
+    },
+    "82": {
+      "file": "surahs/surah_082.json",
+      "recordCount": 2,
+      "sha256": "990fc23357634afd2cf974896855f320a11990f14361275a9634b669b191e92d",
+      "sizeBytes": 14148
+    },
+    "83": {
+      "file": "surahs/surah_083.json",
+      "recordCount": 2,
+      "sha256": "3b990f932aafec841c8f08ea91b4697e14f0333b52bb5aa5335c1d975841e7cd",
+      "sizeBytes": 14724
+    },
+    "84": {
+      "file": "surahs/surah_084.json",
+      "recordCount": 2,
+      "sha256": "8b5fb55da4b5713d3faeb47590e90acc30ccb1189e0637121e6d3d3cca41d098",
+      "sizeBytes": 20685
+    },
+    "85": {
+      "file": "surahs/surah_085.json",
+      "recordCount": 3,
+      "sha256": "9c02bc74fd6ab65af47b8bdb4981e00302bd3c51a349415316a752c966e96b58",
+      "sizeBytes": 43582
+    },
+    "86": {
+      "file": "surahs/surah_086.json",
+      "recordCount": 2,
+      "sha256": "3d5b1c373ebb096777a5c85faa3b29474b72adcabbfdd44003d82fa0f1bb4cae",
+      "sizeBytes": 12234
+    },
+    "87": {
+      "file": "surahs/surah_087.json",
+      "recordCount": 1,
+      "sha256": "e373e2f5d7a39951f03cce57b5e2e11631be3811c56d8771822e1e7c7d4fcf99",
+      "sizeBytes": 13543
+    },
+    "88": {
+      "file": "surahs/surah_088.json",
+      "recordCount": 1,
+      "sha256": "b0ce35b53ecb159367933979b4fe5da5df3643bf670510642d9c9e4cdd158401",
+      "sizeBytes": 7438
+    },
+    "89": {
+      "file": "surahs/surah_089.json",
+      "recordCount": 2,
+      "sha256": "8ad9f2075d5e993446693519e18b604710e50bcdc5c02f35ea5ff18684726897",
+      "sizeBytes": 20181
+    },
+    "90": {
+      "file": "surahs/surah_090.json",
+      "recordCount": 1,
+      "sha256": "95a337c91037e93a4d9f08714b4ff0da4ac563b7905b96eaa4b63b66f749dd23",
+      "sizeBytes": 14382
+    },
+    "91": {
+      "file": "surahs/surah_091.json",
+      "recordCount": 1,
+      "sha256": "5f4ef16508b0cc92ce785743dc8c732ce4cd69246bee3d5228dbbd00d758dd4a",
+      "sizeBytes": 15863
+    },
+    "92": {
+      "file": "surahs/surah_092.json",
+      "recordCount": 2,
+      "sha256": "e13517afaf667d8be7b2f5b7ad6ba8ac17f5f22e30f9b864b00631bc4668258d",
+      "sizeBytes": 19079
+    },
+    "93": {
+      "file": "surahs/surah_093.json",
+      "recordCount": 1,
+      "sha256": "0ba4d5ad2659f10b697151a6060011ea888cecbb92519058cc850a7e0b65aa76",
+      "sizeBytes": 7796
+    },
+    "94": {
+      "file": "surahs/surah_094.json",
+      "recordCount": 1,
+      "sha256": "5ea339be029320593fc53d0bccaa76b022b546a70dfd0dc9033d19d30fa9c555",
+      "sizeBytes": 13381
+    },
+    "95": {
+      "file": "surahs/surah_095.json",
+      "recordCount": 1,
+      "sha256": "aeb5abac05b36fd35c60c9e9c56e23e5bbf276b2a3b755f413c99a1744d4d6b1",
+      "sizeBytes": 6560
+    },
+    "96": {
+      "file": "surahs/surah_096.json",
+      "recordCount": 2,
+      "sha256": "a61212267ba09f4f1f47ea3e594bad176e99bb156483126a875d7769e1aea30d",
+      "sizeBytes": 14436
+    },
+    "97": {
+      "file": "surahs/surah_097.json",
+      "recordCount": 2,
+      "sha256": "78f57ac38d0a14cb45810667a7df292a605ca5075c6411ea07a2a48083c80517",
+      "sizeBytes": 20045
+    },
+    "98": {
+      "file": "surahs/surah_098.json",
+      "recordCount": 0,
+      "sha256": "c5633a990f31415f5922cf15816464c2a524b5e186ad28e0dafc2f836306de1a",
+      "sizeBytes": 116
+    },
+    "99": {
+      "file": "surahs/surah_099.json",
+      "recordCount": 0,
+      "sha256": "d770b045e6972cf45f9f469ecccd46961eba0f6a4b217623668b12d2f1fe082a",
+      "sizeBytes": 116
+    },
+    "100": {
+      "file": "surahs/surah_100.json",
+      "recordCount": 1,
+      "sha256": "e91873a94f47b7d452f9c4554f723cb730081eea2876a2bbecb806804fd3969f",
+      "sizeBytes": 9577
+    },
+    "101": {
+      "file": "surahs/surah_101.json",
+      "recordCount": 1,
+      "sha256": "9adefe058204b62ec65e4ab33257be675cdb387ab4e739bb6ff6333a001b6735",
+      "sizeBytes": 8979
+    },
+    "102": {
+      "file": "surahs/surah_102.json",
+      "recordCount": 1,
+      "sha256": "642d63a7eb03b58eecc44a3f62588a0d05ffe09b46c4e71449882c3455ac5a68",
+      "sizeBytes": 14481
+    },
+    "103": {
+      "file": "surahs/surah_103.json",
+      "recordCount": 0,
+      "sha256": "9fb5d4d7bbbc9375cafc3edc5993fca78c23a38c73d76ce2b991771a47496119",
+      "sizeBytes": 118
+    },
+    "104": {
+      "file": "surahs/surah_104.json",
+      "recordCount": 0,
+      "sha256": "c33fa60b2edf88fa65cc7b68698b762ea117e89fe4116582c0d1c39d9fd43b24",
+      "sizeBytes": 118
+    },
+    "105": {
+      "file": "surahs/surah_105.json",
+      "recordCount": 2,
+      "sha256": "9cf37f078a1fd466c9747555f6d89e4950c63590cf26f0ab9452e95c8f37fdc9",
+      "sizeBytes": 20328
+    },
+    "106": {
+      "file": "surahs/surah_106.json",
+      "recordCount": 1,
+      "sha256": "fabaa473bacb3c7fab53235270e5437e6acf77961909a038e298aa0926b254a0",
+      "sizeBytes": 6295
+    },
+    "107": {
+      "file": "surahs/surah_107.json",
+      "recordCount": 0,
+      "sha256": "dd608bca68226070870003c8f3f795502dc854208d17e2bf77d9eb94c3e70c6e",
+      "sizeBytes": 118
+    },
+    "108": {
+      "file": "surahs/surah_108.json",
+      "recordCount": 1,
+      "sha256": "a60f97b72facc562c6690f44a185ee16f66f7ac68f7d746c484664770f8c8d76",
+      "sizeBytes": 21612
+    },
+    "109": {
+      "file": "surahs/surah_109.json",
+      "recordCount": 0,
+      "sha256": "3dfe96aac8012df14b5cec1252f52bb71c53e77855023c36d47722b948ca5136",
+      "sizeBytes": 118
+    },
+    "110": {
+      "file": "surahs/surah_110.json",
+      "recordCount": 0,
+      "sha256": "f623e73b0d6448da3d3e7e885b8d4423d4500a47e9640743bcfcd586df9ecae4",
+      "sizeBytes": 118
+    },
+    "111": {
+      "file": "surahs/surah_111.json",
+      "recordCount": 0,
+      "sha256": "f0b7559de7c4e3d1a7d79ddda5c7de62ea72bf4e63067520c2d6c877fe866f4b",
+      "sizeBytes": 118
+    },
+    "112": {
+      "file": "surahs/surah_112.json",
+      "recordCount": 1,
+      "sha256": "c7a85835ff5dd2d795eb86e937327fcb47899781eff2fb051702612091219e1d",
+      "sizeBytes": 5669
+    },
+    "113": {
+      "file": "surahs/surah_113.json",
+      "recordCount": 1,
+      "sha256": "2f1b5267496143d460cd0c0461401df825a3b08698b958c3b05325b851719f42",
+      "sizeBytes": 16509
+    },
+    "114": {
+      "file": "surahs/surah_114.json",
+      "recordCount": 1,
+      "sha256": "37fdd7214f093f7a4cb405d7151ea058c5b9d41afb642a71de20febf933e91ac",
+      "sizeBytes": 16509
+    }
+  }
+}

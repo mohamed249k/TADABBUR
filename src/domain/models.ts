@@ -53,6 +53,24 @@ export interface TafsirEntry {
   textContent: string; // Verbatim scholarly exegesis text
   volumeNumber?: number;
   pageNumber?: number;
+  pageStart?: number;
+  pageEnd?: number;
+  lineStart?: number;
+  lineEnd?: number;
+  isMultiAyah?: boolean;
+  entryType?: 'standard' | 'multi_ayah' | 'cross_reference' | 'composite_surah' | 'muqaddimah_surah';
+  referenceTargetId?: string;
+  linkedSurahs?: number[];
+  sharedPassageId?: string;
+  verificationStatus?:
+    | 'verified'
+    | 'needs_review'
+    | 'manually_verified_corrected'
+    | 'source_verified'
+    | 'structurally_checked'
+    | 'quarantined';
+  qualityTier?: 'SOURCE_VERIFIED' | 'STRUCTURALLY_CHECKED' | 'QUARANTINED';
+  verificationStage?: number;
 }
 
 export interface DataPackageManifest {

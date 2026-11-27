@@ -1,120 +1,171 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FavoriteVerse } from '../../domain/settings';
-import { BookmarkIcon, CopyIcon, TrashIcon, MessageSquareIcon } from './Icons';
+import { BookmarkIcon, CopyIcon, TrashIcon, MessageSquareIcon, BookOpenIcon, LayersIcon, CheckIcon } from './Icons';
 
 export interface FavoritesViewProps {
   favorites: FavoriteVerse[];
   onRemoveFavorite: (id: string) => void;
   onOpenVerseInChat: (verse: FavoriteVerse) => void;
+  onNavigateToQuran?: (surahId: number, verseNumber: number) => void;
+  onNavigateToTafsir?: (surahId: number, verseNumber: number) => void;
   onCopyText: (text: string) => void;
   language?: 'ar' | 'en';
+}
+
+const BASMALAH_PREFIX = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ';
+
+function formatSavedVerseText(fav: FavoriteVerse): string {
+  if (fav.surahId !== 1 && fav.surahId !== 9 && fav.verseNumber === 1 && fav.textUthmani.startsWith(BASMALAH_PREFIX)) {
+    const stripped = fav.textUthmani.slice(BASMALAH_PREFIX.length).trim();
+    if (stripped.length > 0) return stripped;
+  }
+  return fav.textUthmani;
 }
 
 export const FavoritesView: React.FC<FavoritesViewProps> = ({
   favorites,
   onRemoveFavorite,
   onOpenVerseInChat,
+  onNavigateToQuran,
+  onNavigateToTafsir,
   onCopyText,
   language = 'ar'
 }) => {
+  const isAr = language === 'ar';
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopy = (fav: FavoriteVerse) => {
+    const text = `﴿ ${formatSavedVerseText(fav)} ﴾ [سورة ${fav.surahNameAr}: ${fav.verseNumber}]`;
+    onCopyText(text);
+    setCopiedId(fav.id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
   return (
-    <div className="view-container">
-      <div className="view-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
+    <div className="favorites-container">
+      {/* Header Banner */}
+      <div className="favorites-header-card">
+        <div className="favorites-header-icon">
           <BookmarkIcon size={26} />
-          <div>
-            <h2 className="view-card-title" style={{ margin: 0 }}>
-              {language === 'ar' ? 'الآيات المحفوظة في المفضلة' : 'Bookmarked Verses'}
-            </h2>
-            <p className="view-card-subtitle" style={{ margin: 0 }}>
-              {language === 'ar'
-                ? `لديك ${favorites.length} آية محفوظة في التخزين المحلي الآمن`
-                : `You have ${favorites.length} bookmarked verses in local storage`}
-            </p>
-          </div>
+        </div>
+        <div>
+          <h2 className="favorites-title">
+            {isAr ? 'المحفوظات والآيات المفضلة' : 'Bookmarked Verses'}
+          </h2>
+          <p className="favorites-subtitle">
+            {isAr
+              ? `لديك ${favorites.length} آية محفوظة في التخزين المحلي الآمن على جهازك للرجوع إليها في أي وقت.`
+              : `You have ${favorites.length} bookmarked verses in offline local storage.`}
+          </p>
         </div>
       </div>
 
       {favorites.length === 0 ? (
-        <div className="view-card" style={{ textAlign: 'center', padding: '3rem 1.5rem' }}>
-          <div style={{ color: 'var(--color-accent)', marginBottom: '1rem' }}>
-            <BookmarkIcon size={48} />
+        <div className="favorites-empty-card">
+          <div className="empty-icon-box">
+            <BookmarkIcon size={44} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>
-            {language === 'ar' ? 'قائمة المفضلة فارغة حالياً' : 'No Bookmarked Verses Yet'}
+          <h3 className="empty-title">
+            {isAr ? 'قائمة المحفوظات فارغة حالياً' : 'No Bookmarked Verses Yet'}
           </h3>
-          <p style={{ color: 'var(--color-text-secondary)', maxWidth: '450px', margin: '0 auto', fontSize: '0.95rem' }}>
-            {language === 'ar'
-              ? 'أثناء تصفحك للقرآن الكريم أو استرجاع الآيات في المحادثة، اضغط على زر الحفظ (Bookmark) للرجوع إليها في أي وقت دون اتصال بالإنترنت.'
-              : 'When browsing verses or querying the assistant, click the bookmark button to save verses for quick offline review.'}
+          <p className="empty-desc">
+            {isAr
+              ? 'أثناء تلاوتك للقرآن الكريم أو استعراضك للتفاسير، يمكنك الضغط على أيقونة الحفظ (Bookmark) لحفظ أي آية والرجوع إليها مباشرة.'
+              : 'When reciting the Quran or studying Tafsir, tap the bookmark icon to save any verse for quick offline review.'}
           </p>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div className="favorites-grid">
           {favorites.map((fav) => {
-            const dateStr = new Date(fav.createdAt).toLocaleDateString([], {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric'
-            });
+            const dateStr = new Date(fav.createdAt).toLocaleDateString(
+              isAr ? 'ar-EG' : 'en-US',
+              {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+              }
+            );
+            const isCopied = copiedId === fav.id;
 
             return (
-              <div key={fav.id} className="view-card" style={{ margin: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="surah-pill">
-                      {language === 'ar' ? `سورة ${fav.surahNameAr}` : `Surah ${fav.surahNameEn}`}
+              <div key={fav.id} className="favorite-verse-item">
+                <div className="fav-item-header">
+                  <div className="fav-metadata">
+                    <span className="fav-surah-pill">
+                      {isAr ? `سورة ${fav.surahNameAr}` : `Surah ${fav.surahNameEn}`}
                     </span>
-                    <span className="surah-revelation-tag">
-                      {language === 'ar' ? `الآية ${fav.verseNumber}` : `Verse ${fav.verseNumber}`}
+                    <span className="fav-ayah-badge">
+                      {isAr ? `الآية ${fav.verseNumber}` : `Ayah ${fav.verseNumber}`}
                     </span>
                   </div>
-                  <small style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem' }}>
-                    {dateStr}
-                  </small>
+                  <span className="fav-date">{dateStr}</span>
                 </div>
 
-                <div
-                  className="verse-uthmani-text"
-                  style={{
-                    fontSize: '1.6rem',
-                    lineHeight: '2.5',
-                    marginBottom: '1rem',
-                    padding: '0.5rem 0'
-                  }}
-                >
-                  {fav.textUthmani}
-                  <span className="ayah-medallion">{fav.verseNumber}</span>
+                <div className="fav-scripture" dir="rtl" lang="ar">
+                  <p className="fav-uthmani-text">
+                    {formatSavedVerseText(fav)}
+                    <span className="fav-ayah-marker"> ﴿{fav.verseNumber}﴾ </span>
+                  </p>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', borderTop: '1px solid var(--color-border-subtle)', paddingTop: '0.75rem' }}>
-                  <button
-                    type="button"
-                    className="btn-action-pill"
-                    onClick={() => onOpenVerseInChat(fav)}
-                  >
-                    <MessageSquareIcon size={14} />
-                    <span>{language === 'ar' ? 'عرض بالمحادثة' : 'View in Chat'}</span>
-                  </button>
+                <div className="fav-actions-bar">
+                  <div className="fav-study-links">
+                    {onNavigateToTafsir && (
+                      <button
+                        type="button"
+                        className="btn-fav-action primary"
+                        onClick={() => onNavigateToTafsir(fav.surahId, fav.verseNumber)}
+                        title={isAr ? 'دراسة تفسير الآية' : 'Study Tafsir'}
+                      >
+                        <LayersIcon size={14} />
+                        <span>{isAr ? 'التفسير' : 'Tafsir'}</span>
+                      </button>
+                    )}
 
-                  <button
-                    type="button"
-                    className="btn-action-pill"
-                    onClick={() => onCopyText(fav.textUthmani)}
-                  >
-                    <CopyIcon size={14} />
-                    <span>{language === 'ar' ? 'نسخ النص' : 'Copy'}</span>
-                  </button>
+                    {onNavigateToQuran && (
+                      <button
+                        type="button"
+                        className="btn-fav-action"
+                        onClick={() => onNavigateToQuran(fav.surahId, fav.verseNumber)}
+                        title={isAr ? 'قراءة الآية في المصحف' : 'Read in Quran'}
+                      >
+                        <BookOpenIcon size={14} />
+                        <span>{isAr ? 'المصحف' : 'Quran'}</span>
+                      </button>
+                    )}
 
-                  <button
-                    type="button"
-                    className="btn-action-pill"
-                    onClick={() => onRemoveFavorite(fav.id)}
-                    style={{ color: 'var(--color-error)' }}
-                  >
-                    <TrashIcon size={14} />
-                    <span>{language === 'ar' ? 'إزالة' : 'Remove'}</span>
-                  </button>
+                    <button
+                      type="button"
+                      className="btn-fav-action"
+                      onClick={() => onOpenVerseInChat(fav)}
+                      title={isAr ? 'سؤال المساعد' : 'Ask in chat'}
+                    >
+                      <MessageSquareIcon size={14} />
+                      <span>{isAr ? 'المساعد' : 'Chat'}</span>
+                    </button>
+                  </div>
+
+                  <div className="fav-manage-tools">
+                    <button
+                      type="button"
+                      className="btn-fav-tool"
+                      onClick={() => handleCopy(fav)}
+                      title={isAr ? 'نسخ الآية' : 'Copy'}
+                      aria-label="Copy verse"
+                    >
+                      {isCopied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="btn-fav-tool delete"
+                      onClick={() => onRemoveFavorite(fav.id)}
+                      title={isAr ? 'إزالة من المفضلة' : 'Remove bookmark'}
+                      aria-label="Remove bookmark"
+                    >
+                      <TrashIcon size={15} />
+                    </button>
+                  </div>
                 </div>
               </div>
             );

@@ -1,0 +1,65 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 111,
+  "surahNameAr": "المسد",
+  "totalVerses": 5,
+  "recordCount": 4,
+  "records": [
+    {
+      "id": "al-muyassar:111:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 111,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "خسرت يدا أي له وشقي بإيذائه رسول الله محمدا صل الله عليه وسلم، وقد محقق خسران أي له.",
+      "volumeNumber": 1,
+      "pageStart": 603,
+      "pageEnd": 603,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:111:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 111,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "ما أغنى عنه ماله وولده، فلن يردا عنه شيئا من عذاب الله إذا نزل به.",
+      "volumeNumber": 1,
+      "pageStart": 603,
+      "pageEnd": 603,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:111:3_4",
+      "sourceId": "al-muyassar",
+      "surahId": 111,
+      "fromAyah": 3,
+      "toAyah": 4,
+      "textContent": "سيدخل نار جهنم ذات اللهب المشتعل، هو وامرأته التي كانت تحمل الشوك، فتطرحه في طريق النبي صل الله عليه وسلـم؛ لأذيته.",
+      "volumeNumber": 1,
+      "pageStart": 603,
+      "pageEnd": 603,
+      "isMultiAyah": true,
+      "entryType": "multi_ayah",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:111:5_5",
+      "sourceId": "al-muyassar",
+      "surahId": 111,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "textContent": "في عنقها حبل محكم الفتل من ليف شديد خشن، ترفع به في نار جهنم، ثم ترمى إلى أسفلها. ي",
+      "volumeNumber": 1,
+      "pageStart": 603,
+      "pageEnd": 603,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

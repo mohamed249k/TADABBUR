@@ -19,7 +19,7 @@ export interface AssistantResponse {
 }
 
 // Famous Quranic passage shortcuts mapped to canonical query formats
-const FAMOUS_PASSAGES: Array<{ patterns: RegExp[]; resolvedQuery: string }> = [
+export const FAMOUS_PASSAGES: Array<{ patterns: RegExp[]; resolvedQuery: string }> = [
   {
     patterns: [
       /آية\s*الكرسي/i,
@@ -170,9 +170,16 @@ export class ConversationalEngine {
 
     // 3. Resolve Famous Passages shortcuts
     let effectiveQuery = trimmed;
+    const isTafsirExplicit = /تفسير|معنى|شرح|tafsir|explain/i.test(trimmed);
     for (const item of FAMOUS_PASSAGES) {
       if (item.patterns.some(p => p.test(trimmed))) {
-        effectiveQuery = item.resolvedQuery;
+        let prefix = 'تفسير';
+        if (/ميسر|الميسر|muyassar/i.test(trimmed)) {
+          prefix = 'تفسير ميسر';
+        } else if (/ابن\s*كثير|ابنكثير|ibn[- ]?kathir/i.test(trimmed)) {
+          prefix = 'تفسير ابن كثير';
+        }
+        effectiveQuery = isTafsirExplicit ? `${prefix} ${item.resolvedQuery}` : item.resolvedQuery;
         break;
       }
     }
@@ -183,14 +190,44 @@ export class ConversationalEngine {
     if (result.status === 'SUCCESS') {
       const verseCount = result.verses.length;
       let conversationalHeader = '';
-      if (language === 'ar') {
-        conversationalHeader = verseCount === 1
-          ? `إليك الآية الكريمة رقم (${result.verses[0].verseNumber}) من سورة ${result.surah.nameAr}:`
-          : `إليك الآيات الكريمة (${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber}) من سورة ${result.surah.nameAr}:`;
+      // Check if Tafsir was specifically requested
+      const isTafsirReq = !!result.isTafsirRequest;
+      const hasTafsirEntries = !!(result.tafsirEntries && result.tafsirEntries.length > 0);
+      const isAlMuyassar = result.tafsirSource?.id === 'al-muyassar';
+
+      const sourceTitleAr = isAlMuyassar ? '«التفسير الميسّر» (مجمع الملك فهد)' : '«تفسير القرآن العظيم» للإمام ابن كثير';
+      const sourceTitleEn = isAlMuyassar ? 'Al-Tafsir Al-Muyassar (King Fahd Complex)' : 'Tafsir Ibn Kathir';
+      const packageNameAr = isAlMuyassar ? '«التفسير الميسّر»' : '«تفسير ابن كثير»';
+      const packageNameEn = isAlMuyassar ? 'Al-Muyassar Tafsir' : 'Ibn Kathir Tafsir';
+
+      if (isTafsirReq) {
+        if (result.tafsirInstalled && hasTafsirEntries) {
+          conversationalHeader = language === 'ar'
+            ? (verseCount === 1
+                ? `إليك الآية الكريمة رقم (${result.verses[0].verseNumber}) من سورة ${result.surah.nameAr} مع بيان تفسيرها من ${sourceTitleAr}:`
+                : `إليك الآيات الكريمة (${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber}) من سورة ${result.surah.nameAr} مع تفسيرها من ${sourceTitleAr}:`)
+            : (verseCount === 1
+                ? `Here is verse ${result.verses[0].verseNumber} of Surah ${result.surah.nameEn} with Tafsir from ${sourceTitleEn}:`
+                : `Here are verses ${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber} of Surah ${result.surah.nameEn} with Tafsir from ${sourceTitleEn}:`);
+        } else if (result.tafsirInstalled && !hasTafsirEntries) {
+          conversationalHeader = language === 'ar'
+            ? `إليك النص القرآني الكريم من سورة ${result.surah.nameAr}. تنبيه: لا يتوفر تفسير مؤكد مستقل لهذه الآية بعينها في ${sourceTitleAr} ضمن قاعدة البيانات الحالية:`
+            : `Here is the scripture from Surah ${result.surah.nameEn}. Note: No verified commentary passage linked to this specific verse is currently available in ${sourceTitleEn}:`;
+        } else {
+          conversationalHeader = language === 'ar'
+            ? `إليك الآية الكريمة من سورة ${result.surah.nameAr}. (يمكنك تثبيت حزمة ${packageNameAr} من شاشة مصادر التفسير للاستخدام دون إنترنت):`
+            : `Here is the verse from Surah ${result.surah.nameEn}. (You can install the offline ${packageNameEn} package from the Tafsir Sources screen):`;
+        }
       } else {
-        conversationalHeader = verseCount === 1
-          ? `Here is verse ${result.verses[0].verseNumber} of Surah ${result.surah.nameEn}:`
-          : `Here are verses ${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber} of Surah ${result.surah.nameEn}:`;
+        if (language === 'ar') {
+          conversationalHeader = verseCount === 1
+            ? `إليك الآية الكريمة رقم (${result.verses[0].verseNumber}) من سورة ${result.surah.nameAr}:`
+            : `إليك الآيات الكريمة (${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber}) من سورة ${result.surah.nameAr}:`;
+        } else {
+          conversationalHeader = verseCount === 1
+            ? `Here is verse ${result.verses[0].verseNumber} of Surah ${result.surah.nameEn}:`
+            : `Here are verses ${result.verses[0].verseNumber} - ${result.verses[verseCount - 1].verseNumber} of Surah ${result.surah.nameEn}:`;
+        }
       }
 
       // Next contextual suggestions

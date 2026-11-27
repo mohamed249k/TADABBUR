@@ -69,14 +69,14 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Run Test Suite
-        run: npm test
-
       - name: Strict Typecheck
         run: npm run typecheck
 
       - name: Build Production Bundle
         run: npm run build
+
+      - name: Run Test Suite (requires dist/index.html built above)
+        run: npm test
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

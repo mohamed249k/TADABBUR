@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { IndexedDBQuranRepository } from './infrastructure/repositories/IndexedDBQuranRepository';
 import { IndexedDBConversationRepository } from './infrastructure/repositories/IndexedDBConversationRepository';
 import { IndexedDBFavoritesRepository } from './infrastructure/repositories/IndexedDBFavoritesRepository';
 import { IndexedDBSettingsRepository } from './infrastructure/repositories/IndexedDBSettingsRepository';
+import { IndexedDBTafsirRepository } from './infrastructure/repositories/TafsirRepository';
+import { TafsirPackageManager, resolveTafsirBaseUrl } from './infrastructure/packages/TafsirPackageManager';
 import { QuranRetrievalEngine } from './core/retrieval/QuranRetrievalEngine';
 import { ConversationalEngine } from './core/assistant/ConversationalEngine';
 import { SURAHS_METADATA } from './core/quran/surahs';
@@ -11,15 +13,18 @@ import { Conversation, ChatMessage } from './domain/conversation';
 import { AppSettings, DEFAULT_SETTINGS, FavoriteVerse } from './domain/settings';
 import { registerServiceWorker } from './pwa/registerServiceWorker';
 
-import { Sidebar } from './presentation/components/Sidebar';
-import { ChatView } from './presentation/components/ChatView';
+import { AppHeader, PrimaryView } from './presentation/components/AppHeader';
 import { QuranBrowserView } from './presentation/components/QuranBrowserView';
+import { TafsirStudyView } from './presentation/components/TafsirStudyView';
+import { ChatView } from './presentation/components/ChatView';
 import { FavoritesView } from './presentation/components/FavoritesView';
 import { TafsirSourcesView } from './presentation/components/TafsirSourcesView';
 import { SettingsView } from './presentation/components/SettingsView';
 import { AboutModal } from './presentation/components/AboutModal';
+import { SecondaryMenuDrawer } from './presentation/components/SecondaryMenuDrawer';
+import { MobileBottomNav } from './presentation/components/MobileBottomNav';
+import { Footer } from './presentation/components/Footer';
 import { Toast } from './presentation/components/Toast';
-import { MenuIcon, MoonIcon, SunIcon, InfoIcon } from './presentation/components/Icons';
 
 import './index.css';
 
@@ -29,15 +34,24 @@ export const App: React.FC = () => {
   const convRepo = useMemo(() => new IndexedDBConversationRepository(), []);
   const favRepo = useMemo(() => new IndexedDBFavoritesRepository(), []);
   const settingsRepo = useMemo(() => new IndexedDBSettingsRepository(), []);
+  const tafsirRepo = useMemo(() => new IndexedDBTafsirRepository(), []);
+
+  // Package Managers for Dual Sources (subpath-safe base URLs)
+  const packageManager = useMemo(() => new TafsirPackageManager(tafsirRepo, resolveTafsirBaseUrl('ibn-kathir')), [tafsirRepo]);
+  const alMuyassarPackageManager = useMemo(() => new TafsirPackageManager(tafsirRepo, resolveTafsirBaseUrl('al-muyassar')), [tafsirRepo]);
 
   // Engines
-  const retrievalEngine = useMemo(() => new QuranRetrievalEngine(quranRepo), [quranRepo]);
+  const retrievalEngine = useMemo(() => new QuranRetrievalEngine(quranRepo, tafsirRepo), [quranRepo, tafsirRepo]);
   const convEngine = useMemo(() => new ConversationalEngine(retrievalEngine), [retrievalEngine]);
 
-  // UI Navigation & Dialog States
-  const [currentView, setCurrentView] = useState<'chat' | 'browse' | 'favorites' | 'tafsir-sources' | 'settings'>('chat');
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+  // Navigation & Modal States
+  const [currentView, setCurrentView] = useState<PrimaryView>('quran');
+  const [activeQuranTarget, setActiveQuranTarget] = useState<{ surahId: number; verseNumber: number; nonce: number }>({ surahId: 1, verseNumber: 1, nonce: 0 });
+  const [activeTafsirTarget, setActiveTafsirTarget] = useState<{ surahId: number; ayahNumber: number }>({ surahId: 1, ayahNumber: 1 });
+  const [activeSecondaryModal, setActiveSecondaryModal] = useState<'sources' | 'settings' | null>(null);
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState<boolean>(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // App Initialization States
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
@@ -84,6 +98,38 @@ export const App: React.FC = () => {
     document.body.classList.add(`quran-font-${settings.quranFontSize}`);
   }, [settings]);
 
+  const isAnyOverlayOpen = activeSecondaryModal !== null || isAboutOpen || isMobileDrawerOpen;
+
+  // Accessible Modal/Drawer Focus, Body Scroll Lock & Escape Key Handling
+  useEffect(() => {
+    if (isAnyOverlayOpen) {
+      if (!previousFocusRef.current && document.activeElement instanceof HTMLElement) {
+        previousFocusRef.current = document.activeElement;
+      }
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          setActiveSecondaryModal(null);
+          setIsAboutOpen(false);
+          setIsMobileDrawerOpen(false);
+        }
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    } else if (previousFocusRef.current) {
+      const target = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (target.isConnected) {
+        target.focus();
+      }
+    }
+  }, [isAnyOverlayOpen]);
+
   // Initial App Startup & Local Seeding
   useEffect(() => {
     let isMounted = true;
@@ -94,6 +140,17 @@ export const App: React.FC = () => {
         registerServiceWorker({
           onSuccess: () => {
             console.log('[Tadabbur] Offline PWA service worker registered successfully.');
+          },
+          onUpdate: () => {
+            if (isMounted) {
+              const langEn = document.documentElement.getAttribute('lang') === 'en';
+              showToast(
+                langEn
+                  ? 'An updated version is ready. Reload to apply updates.'
+                  : 'يتوفر إصدار محدث للتطبيق؛ أعد التحميل لتطبيق التحسينات.',
+                'info'
+              );
+            }
           }
         });
 
@@ -130,7 +187,6 @@ export const App: React.FC = () => {
           if (loadedConvs.length > 0) {
             setActiveConversationId(loadedConvs[0].id);
           } else {
-            // Create initial welcoming conversation
             const initialConv: Conversation = {
               id: `conv_${Date.now()}`,
               title: savedSettings.language === 'ar' ? 'محادثة تَدَبُّر الأولى' : 'Welcome to Tadabbur',
@@ -144,15 +200,16 @@ export const App: React.FC = () => {
           }
         }
 
-        // 5. Load Bookmarked Favorites
+        // 5. Load User Favorites
         const loadedFavs = await favRepo.getAllFavorites();
         if (isMounted) setFavorites(loadedFavs);
 
         if (isMounted) setIsInitializing(false);
       } catch (err) {
+        console.error('[Tadabbur Init Error]', err);
         if (isMounted) {
+          setInitError((err as Error).message);
           setIsInitializing(false);
-          setInitError(`فشل تهيئة التخزين المحلي: ${(err as Error).message}`);
         }
       }
     }
@@ -161,16 +218,12 @@ export const App: React.FC = () => {
 
     return () => {
       isMounted = false;
-      quranRepo.close();
-      convRepo.close();
-      favRepo.close();
-      settingsRepo.close();
     };
-  }, []);
+  }, [quranRepo, settingsRepo, convRepo, favRepo]);
 
-  // Active Conversation Messages
+  // Active messages derived from current conversation
   const activeConversation = useMemo(() => {
-    return conversations.find((c) => c.id === activeConversationId) || null;
+    return conversations.find((c) => c.id === activeConversationId) || conversations[0] || null;
   }, [conversations, activeConversationId]);
 
   const activeMessages = useMemo(() => {
@@ -181,97 +234,105 @@ export const App: React.FC = () => {
   const handleSendMessage = async (text: string) => {
     if (!text.trim() || isProcessingMessage) return;
 
-    let conv = activeConversation;
-    if (!conv) {
-      conv = {
+    let targetConv = activeConversation;
+    if (!targetConv) {
+      targetConv = {
         id: `conv_${Date.now()}`,
         title: text.slice(0, 30),
         createdAt: Date.now(),
         updatedAt: Date.now(),
         messages: []
       };
+      await convRepo.saveConversation(targetConv);
+      setConversations((prev) => [targetConv!, ...prev]);
+      setActiveConversationId(targetConv.id);
     }
 
     const userMessage: ChatMessage = {
-      id: `usr_${Date.now()}`,
+      id: `msg_u_${Date.now()}`,
       sender: 'user',
-      text: text.trim(),
+      text,
       timestamp: Date.now()
     };
 
-    // Auto-update conversation title if it was default
-    const isFirstUserMessage = conv.messages.filter((m) => m.sender === 'user').length === 0;
-    const updatedTitle = isFirstUserMessage ? text.trim().slice(0, 32) : conv.title;
+    const updatedMessagesWithUser = [...targetConv.messages, userMessage];
+    const isFirstUserMsg = targetConv.messages.length === 0;
+    const updatedTitle = isFirstUserMsg ? text.slice(0, 32) : targetConv.title;
 
-    const messagesWithUser = [...conv.messages, userMessage];
-
-    // Optimistically update conversation state
-    const optimisticConv: Conversation = {
-      ...conv,
+    const convWithUser: Conversation = {
+      ...targetConv,
       title: updatedTitle,
       updatedAt: Date.now(),
-      messages: messagesWithUser
+      messages: updatedMessagesWithUser
     };
 
-    setConversations((prev) =>
-      prev.map((c) => (c.id === optimisticConv.id ? optimisticConv : c))
-    );
+    await convRepo.saveConversation(convWithUser);
+    setConversations((prev) => prev.map((c) => (c.id === convWithUser.id ? convWithUser : c)));
     setIsProcessingMessage(true);
 
     try {
-      const response = await convEngine.processMessage(text, settings.language);
+      const assistantResponse = await convEngine.processMessage(text, settings.language);
+      const assistantMessage = assistantResponse.message;
 
-      const finalMessages = [...messagesWithUser, response.message];
+      const finalMessages = [...updatedMessagesWithUser, assistantMessage];
       const finalConv: Conversation = {
-        ...optimisticConv,
+        ...convWithUser,
         updatedAt: Date.now(),
         messages: finalMessages
       };
 
       await convRepo.saveConversation(finalConv);
-
-      setConversations((prev) => {
-        const others = prev.filter((c) => c.id !== finalConv.id);
-        return [finalConv, ...others];
-      });
-      setActiveConversationId(finalConv.id);
+      setConversations((prev) => prev.map((c) => (c.id === finalConv.id ? finalConv : c)));
     } catch (err) {
-      console.error('Failed to process message:', err);
+      console.error('[Conversational Engine Error]', err);
+      const errorMessage: ChatMessage = {
+        id: `msg_err_${Date.now()}`,
+        sender: 'assistant',
+        text:
+          settings.language === 'ar'
+            ? 'عذراً، حدث خطأ أثناء استرجاع النص من قاعدة البيانات المحلية. يرجى إعادة المحاولة.'
+            : 'Sorry, an error occurred while searching the local database. Please try again.',
+        timestamp: Date.now()
+      };
+      const errorMessages = [...updatedMessagesWithUser, errorMessage];
+      const errorConv: Conversation = {
+        ...convWithUser,
+        updatedAt: Date.now(),
+        messages: errorMessages
+      };
+      await convRepo.saveConversation(errorConv);
+      setConversations((prev) => prev.map((c) => (c.id === errorConv.id ? errorConv : c)));
     } finally {
       setIsProcessingMessage(false);
     }
   };
 
-  // Handle New Chat
+  // Handle New Conversation
   const handleNewChat = async () => {
     const newConv: Conversation = {
       id: `conv_${Date.now()}`,
-      title: settings.language === 'ar' ? 'محادثة جديدة' : 'New Conversation',
+      title: settings.language === 'ar' ? 'محادثة جديدة' : 'New Chat',
       createdAt: Date.now(),
       updatedAt: Date.now(),
       messages: []
     };
-
     await convRepo.saveConversation(newConv);
     setConversations((prev) => [newConv, ...prev]);
     setActiveConversationId(newConv.id);
     setCurrentView('chat');
-    setIsMobileSidebarOpen(false);
-    showToast(settings.language === 'ar' ? 'تم بدء محادثة جديدة' : 'New conversation started', 'info');
   };
 
   // Handle Delete Conversation
   const handleDeleteConversation = async (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     await convRepo.deleteConversation(id);
-    setConversations((prev) => prev.filter((c) => c.id !== id));
-
+    const remaining = conversations.filter((c) => c.id !== id);
+    setConversations(remaining);
     if (activeConversationId === id) {
-      const remaining = conversations.filter((c) => c.id !== id);
       if (remaining.length > 0) {
         setActiveConversationId(remaining[0].id);
       } else {
-        await handleNewChat();
+        handleNewChat();
       }
     }
     showToast(settings.language === 'ar' ? 'تم حذف المحادثة' : 'Conversation deleted', 'info');
@@ -280,9 +341,9 @@ export const App: React.FC = () => {
   // Handle Toggle Favorite
   const handleToggleFavorite = async (verse: AyahRecord, surah: SurahMetadata) => {
     const verseKey = `${verse.surahId}:${verse.verseNumber}`;
-    const isCurrentlyFav = !!isFavoritedMap[verseKey];
+    const exists = isFavoritedMap[verseKey];
 
-    if (isCurrentlyFav) {
+    if (exists) {
       await favRepo.removeFavorite(verseKey);
       setFavorites((prev) => prev.filter((f) => f.id !== verseKey));
       showToast(settings.language === 'ar' ? 'تمت إزالة الآية من المفضلة' : 'Removed from bookmarks', 'info');
@@ -304,7 +365,11 @@ export const App: React.FC = () => {
 
   // Handle Copy Verse
   const handleCopyVerse = (verse: AyahRecord, surah: SurahMetadata) => {
-    const formatted = `﴿ ${verse.textUthmani} ﴾ [سورة ${surah.nameAr}: ${verse.verseNumber}]`;
+    const cleanScripture =
+      verse.surahId !== 1 && verse.hasBismillahPrefix && verse.verseTextWithoutBismillah
+        ? verse.verseTextWithoutBismillah
+        : verse.textUthmani;
+    const formatted = `﴿ ${cleanScripture} ﴾ [سورة ${surah.nameAr}: ${verse.verseNumber}]`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(formatted);
       showToast(settings.language === 'ar' ? 'تم نسخ الآية الكريمة بالحافظة' : 'Verse copied to clipboard', 'success');
@@ -322,8 +387,15 @@ export const App: React.FC = () => {
   // Handle Open in Chat from Browser or Favorites
   const handleOpenInChat = (queryText: string) => {
     setCurrentView('chat');
-    setIsMobileSidebarOpen(false);
+    setIsMobileDrawerOpen(false);
     handleSendMessage(queryText);
+  };
+
+  // Handle Navigate to Tafsir Study from Quran or Favorites
+  const handleNavigateToTafsir = (surahId: number, ayahNumber: number) => {
+    setActiveTafsirTarget({ surahId, ayahNumber });
+    setCurrentView('tafsir');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Handle Update Settings
@@ -377,155 +449,196 @@ export const App: React.FC = () => {
   }, [conversations, favorites]);
 
   return (
-    <div className="app-layout">
-      {/* Responsive Collapsible Sidebar */}
-      <Sidebar
+    <div className="app-canvas">
+      {/* Sleek Universal Top Application Header */}
+      <AppHeader
         currentView={currentView}
         onSelectView={(v) => {
           setCurrentView(v);
-          setIsMobileSidebarOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        theme={settings.theme}
+        onToggleTheme={() =>
+          handleUpdateSettings({
+            ...settings,
+            theme: settings.theme === 'light' ? 'dark' : 'light'
+          })
+        }
+        onOpenAbout={() => setIsAboutOpen(true)}
+        onOpenSettings={() => setActiveSecondaryModal('settings')}
+        onOpenSources={() => setActiveSecondaryModal('sources')}
+        onOpenMobileMenu={() => setIsMobileDrawerOpen(true)}
+        language={settings.language}
+      />
+
+      {/* Main Single-Scroll Content Column */}
+      <main className="app-main-content" role="main">
+        {isInitializing ? (
+          <div className="app-init-splash">
+            <div className="init-spinner" />
+            <h2 className="init-title">
+              {settings.language === 'ar' ? 'تهيئة محرّك تَدَبُّر المحلي...' : 'Initializing Tadabbur Engine...'}
+            </h2>
+            <p className="init-desc">{initProgress}</p>
+          </div>
+        ) : initError ? (
+          <div className="app-error-splash">
+            <h3>حدث خطأ في التخزين المحلي:</h3>
+            <p>{initError}</p>
+          </div>
+        ) : (
+          <div className="app-view-wrapper">
+            {/* 1. المصحف (Quran Reading Sanctuary) */}
+            {currentView === 'quran' && (
+              <QuranBrowserView
+                repository={quranRepo}
+                onOpenInChat={handleOpenInChat}
+                onNavigateToTafsir={handleNavigateToTafsir}
+                isFavoritedMap={isFavoritedMap}
+                onToggleFavorite={handleToggleFavorite}
+                onCopyVerse={handleCopyVerse}
+                language={settings.language}
+                tafsirRepo={tafsirRepo}
+                onNavigateToSources={() => setActiveSecondaryModal('sources')}
+                initialSurahId={activeQuranTarget.surahId}
+                initialVerseNumber={activeQuranTarget.verseNumber}
+                navigationNonce={activeQuranTarget.nonce}
+              />
+            )}
+
+            {/* 2. التفسير (Dedicated Tafsir Exegesis Studio) */}
+            {currentView === 'tafsir' && (
+              <TafsirStudyView
+                repository={quranRepo}
+                tafsirRepo={tafsirRepo}
+                packageManager={packageManager}
+                alMuyassarPackageManager={alMuyassarPackageManager}
+                initialSurahId={activeTafsirTarget.surahId}
+                initialAyahNumber={activeTafsirTarget.ayahNumber}
+                isFavoritedMap={isFavoritedMap}
+                onToggleFavorite={handleToggleFavorite}
+                onCopyText={handleCopyText}
+                onOpenInChat={handleOpenInChat}
+                onNavigateToSources={() => setActiveSecondaryModal('sources')}
+                language={settings.language}
+              />
+            )}
+
+            {/* 3. المساعد (Conversational Assistant) */}
+            {currentView === 'chat' && (
+              <ChatView
+                messages={activeMessages}
+                onSendMessage={handleSendMessage}
+                isProcessing={isProcessingMessage}
+                isFavoritedMap={isFavoritedMap}
+                onToggleFavorite={handleToggleFavorite}
+                onCopyVerse={handleCopyVerse}
+                language={settings.language}
+                tafsirRepo={tafsirRepo}
+                onNavigateToSources={() => setActiveSecondaryModal('sources')}
+                onNavigateToTafsir={handleNavigateToTafsir}
+              />
+            )}
+
+            {/* 4. المحفوظات (Bookmarks) */}
+            {currentView === 'favorites' && (
+              <FavoritesView
+                favorites={favorites}
+                onRemoveFavorite={async (id) => {
+                  await favRepo.removeFavorite(id);
+                  setFavorites((prev) => prev.filter((f) => f.id !== id));
+                  showToast(settings.language === 'ar' ? 'تمت إزالة الآية من المفضلة' : 'Removed from bookmarks', 'info');
+                }}
+                onOpenVerseInChat={(fav) => {
+                  handleOpenInChat(`${fav.surahNameAr} ${fav.verseNumber}`);
+                }}
+                onNavigateToQuran={(surahId, verseNumber) => {
+                  setActiveQuranTarget((prev) => ({
+                    surahId,
+                    verseNumber,
+                    nonce: prev.nonce + 1
+                  }));
+                  setCurrentView('quran');
+                }}
+                onNavigateToTafsir={handleNavigateToTafsir}
+                onCopyText={handleCopyText}
+                language={settings.language}
+              />
+            )}
+
+            {/* Grounded Natural Page Flow Footer */}
+            <Footer language={settings.language} />
+          </div>
+        )}
+      </main>
+
+      {/* 4-Destination Mobile Bottom Navigation Bar */}
+      <MobileBottomNav
+        currentView={currentView}
+        onSelectView={(v) => {
+          setCurrentView(v);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        language={settings.language}
+      />
+
+      {/* Secondary Mobile Menu Drawer */}
+      <SecondaryMenuDrawer
+        isOpen={isMobileDrawerOpen}
+        onClose={() => setIsMobileDrawerOpen(false)}
+        onOpenSources={() => setActiveSecondaryModal('sources')}
+        onOpenSettings={() => setActiveSecondaryModal('settings')}
+        onOpenAbout={() => setIsAboutOpen(true)}
+        theme={settings.theme}
+        onToggleTheme={() =>
+          handleUpdateSettings({
+            ...settings,
+            theme: settings.theme === 'light' ? 'dark' : 'light'
+          })
+        }
+        language={settings.language}
         conversations={conversations}
         activeConversationId={activeConversationId}
         onSelectConversation={(id) => {
           setActiveConversationId(id);
           setCurrentView('chat');
-          setIsMobileSidebarOpen(false);
         }}
         onNewChat={handleNewChat}
         onDeleteConversation={handleDeleteConversation}
-        onOpenAbout={() => {
-          setIsAboutOpen(true);
-          setIsMobileSidebarOpen(false);
-        }}
-        isOpen={isMobileSidebarOpen}
-        onCloseMobile={() => setIsMobileSidebarOpen(false)}
-        language={settings.language}
       />
 
-      {/* Main Content Viewport */}
-      <div className="main-wrapper">
-        {/* Top Navbar */}
-        <header className="top-navbar">
-          <div className="navbar-left">
-            <button
-              type="button"
-              className="btn-icon"
-              onClick={() => setIsMobileSidebarOpen(true)}
-              aria-label="Open navigation menu"
-            >
-              <MenuIcon size={20} />
-            </button>
-            <span className="view-title">
-              {currentView === 'chat' && (settings.language === 'ar' ? 'المساعد القرآني' : 'Quran Assistant')}
-              {currentView === 'browse' && (settings.language === 'ar' ? 'تصفح المصحف' : 'Browse Quran')}
-              {currentView === 'favorites' && (settings.language === 'ar' ? 'الآيات المفضلة' : 'Bookmarks')}
-              {currentView === 'tafsir-sources' && (settings.language === 'ar' ? 'مصادر التفسير' : 'Tafsir Sources')}
-              {currentView === 'settings' && (settings.language === 'ar' ? 'الإعدادات' : 'Settings')}
-            </span>
+      {/* Secondary Modal: Tafsir Sources Management */}
+      {activeSecondaryModal === 'sources' && (
+        <div className="modal-overlay" onClick={() => setActiveSecondaryModal(null)} role="dialog" aria-modal="true" aria-labelledby="sources-modal-title">
+          <div className="utility-modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <TafsirSourcesView
+              language={settings.language}
+              packageManager={packageManager}
+              alMuyassarPackageManager={alMuyassarPackageManager}
+              tafsirRepo={tafsirRepo}
+              onShowToast={showToast}
+              onClose={() => setActiveSecondaryModal(null)}
+            />
           </div>
+        </div>
+      )}
 
-          <div className="navbar-right">
-            <button
-              type="button"
-              className="btn-icon"
-              onClick={() =>
-                handleUpdateSettings({
-                  ...settings,
-                  theme: settings.theme === 'light' ? 'dark' : 'light'
-                })
-              }
-              title={settings.theme === 'light' ? 'التبديل للمظهر الداكن' : 'Switch to light mode'}
-              aria-label="Toggle theme"
-            >
-              {settings.theme === 'light' ? <MoonIcon size={18} /> : <SunIcon size={18} />}
-            </button>
-
-            <button
-              type="button"
-              className="btn-icon"
-              onClick={() => setIsAboutOpen(true)}
-              title={settings.language === 'ar' ? 'عن التطبيق' : 'About Tadabbur'}
-              aria-label="About application"
-            >
-              <InfoIcon size={18} />
-            </button>
+      {/* Secondary Modal: Settings */}
+      {activeSecondaryModal === 'settings' && (
+        <div className="modal-overlay" onClick={() => setActiveSecondaryModal(null)} role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+          <div className="utility-modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <SettingsView
+              settings={settings}
+              onUpdateSettings={handleUpdateSettings}
+              onClearHistory={handleClearHistory}
+              onResetDatabase={handleResetDatabase}
+              storageStats={storageStats}
+              language={settings.language}
+              onClose={() => setActiveSecondaryModal(null)}
+            />
           </div>
-        </header>
-
-        {/* Viewport Content */}
-        <main className="viewport-content">
-          {isInitializing ? (
-            <div style={{ textAlign: 'center', padding: '4rem 1.5rem', margin: 'auto' }}>
-              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '0.75rem' }}>
-                {settings.language === 'ar' ? 'تهيئة محرّك تَدَبُّر المحلي...' : 'Initializing Tadabbur Local Engine...'}
-              </div>
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem' }}>{initProgress}</p>
-            </div>
-          ) : initError ? (
-            <div style={{ padding: '2rem', maxWidth: '600px', margin: 'auto', textAlign: 'center' }}>
-              <h3 style={{ color: 'var(--color-error)' }}>حدث خطأ في التخزين المحلي:</h3>
-              <p style={{ marginTop: '0.5rem' }}>{initError}</p>
-            </div>
-          ) : (
-            <>
-              {currentView === 'chat' && (
-                <ChatView
-                  messages={activeMessages}
-                  onSendMessage={handleSendMessage}
-                  isProcessing={isProcessingMessage}
-                  isFavoritedMap={isFavoritedMap}
-                  onToggleFavorite={handleToggleFavorite}
-                  onCopyVerse={handleCopyVerse}
-                  language={settings.language}
-                />
-              )}
-
-              {currentView === 'browse' && (
-                <QuranBrowserView
-                  repository={quranRepo}
-                  onOpenInChat={handleOpenInChat}
-                  isFavoritedMap={isFavoritedMap}
-                  onToggleFavorite={handleToggleFavorite}
-                  onCopyVerse={handleCopyVerse}
-                  language={settings.language}
-                />
-              )}
-
-              {currentView === 'favorites' && (
-                <FavoritesView
-                  favorites={favorites}
-                  onRemoveFavorite={async (id) => {
-                    await favRepo.removeFavorite(id);
-                    setFavorites((prev) => prev.filter((f) => f.id !== id));
-                    showToast(settings.language === 'ar' ? 'تمت إزالة الآية من المفضلة' : 'Removed from bookmarks', 'info');
-                  }}
-                  onOpenVerseInChat={(fav) => {
-                    handleOpenInChat(`${fav.surahNameAr} ${fav.verseNumber}`);
-                  }}
-                  onCopyText={handleCopyText}
-                  language={settings.language}
-                />
-              )}
-
-              {currentView === 'tafsir-sources' && (
-                <TafsirSourcesView language={settings.language} />
-              )}
-
-              {currentView === 'settings' && (
-                <SettingsView
-                  settings={settings}
-                  onUpdateSettings={handleUpdateSettings}
-                  onClearHistory={handleClearHistory}
-                  onResetDatabase={handleResetDatabase}
-                  storageStats={storageStats}
-                  language={settings.language}
-                />
-              )}
-            </>
-          )}
-        </main>
-      </div>
+        </div>
+      )}
 
       {/* About Application Modal Dialog */}
       <AboutModal

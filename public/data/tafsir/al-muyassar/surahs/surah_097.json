@@ -1,0 +1,79 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 97,
+  "surahNameAr": "القدر",
+  "totalVerses": 5,
+  "recordCount": 5,
+  "records": [
+    {
+      "id": "al-muyassar:97:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 97,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "إنا أنزلنا القرآن في ليلة الشرف والفضل، وهي إحدى ليالي شهر رمضان.",
+      "volumeNumber": 1,
+      "pageStart": 598,
+      "pageEnd": 598,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:97:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 97,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "وما أدراك - أيها النبي- ما ليلة القدر والشرف؟",
+      "volumeNumber": 1,
+      "pageStart": 598,
+      "pageEnd": 598,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:97:3_3",
+      "sourceId": "al-muyassar",
+      "surahId": 97,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "textContent": "ليلة القدر ليلة مباركة، العمل الصالح فيها خير من عمل ألف شهر ليس فيهـا ليلة قدر.",
+      "volumeNumber": 1,
+      "pageStart": 598,
+      "pageEnd": 598,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:97:4_4",
+      "sourceId": "al-muyassar",
+      "surahId": 97,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "textContent": "يكثر نزول الملائكة وجبريل عليه السلام فيها، بإذن ربهم من كل أمر قضاه في تلك السنة.",
+      "volumeNumber": 1,
+      "pageStart": 598,
+      "pageEnd": 598,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:97:5_5",
+      "sourceId": "al-muyassar",
+      "surahId": 97,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "textContent": "هي أمن كلها، لا شر فيها إلى مطلع الفجر.",
+      "volumeNumber": 1,
+      "pageStart": 598,
+      "pageEnd": 598,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

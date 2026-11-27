@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AppSettings } from '../../domain/settings';
-import { SettingsIcon, MoonIcon, SunIcon, TrashIcon } from './Icons';
+import { SettingsIcon, MoonIcon, SunIcon, TrashIcon, XIcon, CheckIcon, DatabaseIcon } from './Icons';
 
 export interface SettingsViewProps {
   settings: AppSettings;
@@ -14,6 +14,7 @@ export interface SettingsViewProps {
     favoritesCount: number;
   };
   language?: 'ar' | 'en';
+  onClose?: () => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -22,187 +23,252 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onClearHistory,
   onResetDatabase,
   storageStats,
-  language = 'ar'
+  language = 'ar',
+  onClose
 }) => {
+  const isAr = language === 'ar';
+  const [confirmClear, setConfirmClear] = useState<boolean>(false);
+
   return (
-    <div className="view-container">
-      <div className="view-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
-          <SettingsIcon size={26} />
-          <div>
-            <h2 className="view-card-title" style={{ margin: 0 }}>
-              {language === 'ar' ? 'الإعدادات والتفضيلات' : 'Settings & Preferences'}
-            </h2>
-            <p className="view-card-subtitle" style={{ margin: 0 }}>
-              {language === 'ar'
-                ? 'تخصيص المظهر وخط المصحف وإدارة التخزين المحلي'
-                : 'Customize appearance, scripture typography, and local storage'}
-            </p>
+    <div className="view-container settings-view-container">
+      {/* Header */}
+      <div className="view-card modal-head-card">
+        <div className="modal-head-row">
+          <div className="modal-head-title-wrap">
+            <span className="modal-head-icon" aria-hidden="true">
+              <SettingsIcon size={22} />
+            </span>
+            <div>
+              <h2 id="settings-modal-title" className="view-card-title">
+                {isAr ? 'الإعدادات والتفضيلات' : 'Settings & Preferences'}
+              </h2>
+              <p className="view-card-subtitle">
+                {isAr
+                  ? 'تخصيص القراءة والخطوط والمظهر وإدارة التخزين المحلي'
+                  : 'Customize reading experience, appearance, typography, and storage'}
+              </p>
+            </div>
           </div>
+          {onClose && (
+            <button type="button" className="btn-util-icon" onClick={onClose} aria-label="Close">
+              <XIcon size={18} />
+            </button>
+          )}
         </div>
       </div>
 
-      <div className="view-card">
+      {/* Primary Preferences Card */}
+      <div className="view-card settings-card">
         <div className="settings-list">
-          {/* Theme Setting */}
+          {/* 1. Theme Setting */}
           <div className="settings-row">
             <div className="settings-info">
-              <h4>{language === 'ar' ? 'المظهر (السمة)' : 'Theme Mode'}</h4>
-              <p>{language === 'ar' ? 'التبديل بين المظهر الفاتح والداكن المريح للعين' : 'Switch between light and dark modes'}</p>
+              <div className="settings-label">{isAr ? 'المظهر (السمة)' : 'Theme Mode'}</div>
+              <div className="settings-subtext">
+                {isAr ? 'التبديل بين وضع النهار الوضاح ووضع الليل المريح' : 'Switch between light paper and dark basalt modes'}
+              </div>
             </div>
-            <div className="segmented-control">
-              <button
-                type="button"
-                className={`segmented-btn ${settings.theme === 'light' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, theme: 'light' })}
-              >
-                <SunIcon size={14} />
-                <span>{language === 'ar' ? 'فاتح' : 'Light'}</span>
-              </button>
-              <button
-                type="button"
-                className={`segmented-btn ${settings.theme === 'dark' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, theme: 'dark' })}
-              >
-                <MoonIcon size={14} />
-                <span>{language === 'ar' ? 'داكن' : 'Dark'}</span>
-              </button>
+            <div className="settings-control-wrap">
+              <div className="segmented-control" role="group" aria-label="Theme mode selector">
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.theme === 'light' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, theme: 'light' })}
+                  aria-pressed={settings.theme === 'light'}
+                >
+                  <SunIcon size={15} />
+                  <span>{isAr ? 'فاتح' : 'Light'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.theme === 'dark' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, theme: 'dark' })}
+                  aria-pressed={settings.theme === 'dark'}
+                >
+                  <MoonIcon size={15} />
+                  <span>{isAr ? 'داكن' : 'Dark'}</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Language Setting */}
+          {/* 2. Language Setting */}
           <div className="settings-row">
             <div className="settings-info">
-              <h4>{language === 'ar' ? 'لغة الواجهة والتوجيه' : 'Interface Language'}</h4>
-              <p>{language === 'ar' ? 'العربية (RTL من اليمين لليسار) أو English (LTR)' : 'Arabic (RTL) or English (LTR)'}</p>
+              <div className="settings-label">{isAr ? 'لغة الواجهة والاتجاه' : 'Interface Language'}</div>
+              <div className="settings-subtext">
+                {isAr ? 'اللغة العربية (RTL) أو اللغة الإنجليزية (LTR)' : 'Arabic (RTL native) or English (LTR)'}
+              </div>
             </div>
-            <div className="segmented-control">
-              <button
-                type="button"
-                className={`segmented-btn ${settings.language === 'ar' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, language: 'ar' })}
-              >
-                العربية
-              </button>
-              <button
-                type="button"
-                className={`segmented-btn ${settings.language === 'en' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, language: 'en' })}
-              >
-                English
-              </button>
+            <div className="settings-control-wrap">
+              <div className="segmented-control" role="group" aria-label="Language selector">
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.language === 'ar' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, language: 'ar' })}
+                  aria-pressed={settings.language === 'ar'}
+                >
+                  <span>العربية</span>
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.language === 'en' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, language: 'en' })}
+                  aria-pressed={settings.language === 'en'}
+                >
+                  <span>English</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Quran Font Size Setting */}
+          {/* 3. Quran Font Size Setting */}
           <div className="settings-row">
             <div className="settings-info">
-              <h4>{language === 'ar' ? 'حجم خط المصحف الشريف' : 'Quran Scripture Font Size'}</h4>
-              <p>{language === 'ar' ? 'التحكم في حجم الآيات الكريمة بالرسم العثماني' : 'Adjust Uthmani scripture reading size'}</p>
+              <div className="settings-label">{isAr ? 'حجم خط المصحف الشريف' : 'Quran Scripture Font Size'}</div>
+              <div className="settings-subtext">
+                {isAr ? 'ضبط حجم الآيات بالرسم العثماني للقراءة المريحة' : 'Adjust Uthmani scripture reading size'}
+              </div>
             </div>
-            <div className="segmented-control">
-              <button
-                type="button"
-                className={`segmented-btn ${settings.quranFontSize === 'normal' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'normal' })}
-              >
-                {language === 'ar' ? 'عادي' : 'Normal'}
-              </button>
-              <button
-                type="button"
-                className={`segmented-btn ${settings.quranFontSize === 'large' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'large' })}
-              >
-                {language === 'ar' ? 'كبير' : 'Large'}
-              </button>
-              <button
-                type="button"
-                className={`segmented-btn ${settings.quranFontSize === 'xlarge' ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'xlarge' })}
-              >
-                {language === 'ar' ? 'كبير جداً' : 'X-Large'}
-              </button>
+            <div className="settings-control-wrap">
+              <div className="segmented-control font-size-control" role="group" aria-label="Quran font size selector">
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.quranFontSize === 'normal' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'normal' })}
+                  aria-pressed={settings.quranFontSize === 'normal'}
+                >
+                  <span>{isAr ? 'عادي' : 'Normal'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.quranFontSize === 'large' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'large' })}
+                  aria-pressed={settings.quranFontSize === 'large'}
+                >
+                  <span>{isAr ? 'كبير' : 'Large'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.quranFontSize === 'xlarge' ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, quranFontSize: 'xlarge' })}
+                  aria-pressed={settings.quranFontSize === 'xlarge'}
+                >
+                  <span>{isAr ? 'كبير جداً' : 'X-Large'}</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Reduced Motion */}
+          {/* 4. Reduced Motion Setting */}
           <div className="settings-row">
             <div className="settings-info">
-              <h4>{language === 'ar' ? 'تقليل الحركة والانتقالات (Reduced Motion)' : 'Reduced Motion'}</h4>
-              <p>{language === 'ar' ? 'تعطيل الحركات البصرية والانتقالات لتسهيل التصفح' : 'Disable animations and transitions'}</p>
+              <div className="settings-label">{isAr ? 'الحركة والانتقالات' : 'Motion & Transitions'}</div>
+              <div className="settings-subtext">
+                {isAr ? 'تخفيف المؤثرات والانتقالات البصرية عند الرغبة' : 'Enable subtle transitions or reduce motion'}
+              </div>
             </div>
-            <div className="segmented-control">
-              <button
-                type="button"
-                className={`segmented-btn ${!settings.reducedMotion ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, reducedMotion: false })}
-              >
-                {language === 'ar' ? 'مفعّل' : 'Enabled'}
-              </button>
-              <button
-                type="button"
-                className={`segmented-btn ${settings.reducedMotion ? 'active' : ''}`}
-                onClick={() => onUpdateSettings({ ...settings, reducedMotion: true })}
-              >
-                {language === 'ar' ? 'معطّل' : 'Disabled'}
-              </button>
+            <div className="settings-control-wrap">
+              <div className="segmented-control" role="group" aria-label="Reduced motion selector">
+                <button
+                  type="button"
+                  className={`segmented-btn ${!settings.reducedMotion ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, reducedMotion: false })}
+                  aria-pressed={!settings.reducedMotion}
+                >
+                  <span>{isAr ? 'قياسية' : 'Standard'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`segmented-btn ${settings.reducedMotion ? 'active' : ''}`}
+                  onClick={() => onUpdateSettings({ ...settings, reducedMotion: true })}
+                  aria-pressed={settings.reducedMotion}
+                >
+                  <span>{isAr ? 'تقليل الحركة' : 'Reduced'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Storage & Data Management Card */}
-      <div className="view-card">
-        <h3 className="view-card-title">
-          {language === 'ar' ? 'إحصائيات وإدارة البيانات المحلية (IndexedDB)' : 'Local Storage Management'}
-        </h3>
-        <p className="view-card-subtitle">
-          {language === 'ar'
-            ? 'جميع البيانات محفوظة في متصفحك بشكل محلي وتعمل 100% بدون إنترنت'
-            : 'All data is stored locally in your browser and functions 100% offline'}
+      <div className="view-card settings-card">
+        <div className="settings-storage-head">
+          <span className="modal-head-icon" aria-hidden="true">
+            <DatabaseIcon size={20} />
+          </span>
+          <h3 className="view-card-title">
+            {isAr ? 'البيانات المحلية (IndexedDB)' : 'Local Storage & Data Management'}
+          </h3>
+        </div>
+        <p className="view-card-subtitle" style={{ marginBottom: '1rem' }}>
+          {isAr
+            ? 'جميع البيانات محفوظة محلياً على جهازك وتعمل بالكامل دون إنترنت'
+            : 'All data is stored locally in your browser and works 100% offline'}
         </p>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-          gap: '0.75rem',
-          marginBottom: '1.25rem'
-        }}>
-          <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '0.75rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-            <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>{storageStats.surahsCount}</div>
-            <small style={{ color: 'var(--color-text-secondary)', fontSize: '0.75rem' }}>{language === 'ar' ? 'سور القرآن' : 'Surahs'}</small>
+        <div className="settings-stats-grid">
+          <div className="stat-box">
+            <div className="stat-number">{storageStats.surahsCount}</div>
+            <div className="stat-caption">{isAr ? 'سور القرآن' : 'Surahs'}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '0.75rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-            <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>{storageStats.ayahsCount.toLocaleString()}</div>
-            <small style={{ color: 'var(--color-text-secondary)', fontSize: '0.75rem' }}>{language === 'ar' ? 'الآيات الكريمة' : 'Ayahs'}</small>
+          <div className="stat-box">
+            <div className="stat-number">{storageStats.ayahsCount.toLocaleString()}</div>
+            <div className="stat-caption">{isAr ? 'الآيات الكريمة' : 'Ayahs'}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '0.75rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-            <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>{storageStats.conversationsCount}</div>
-            <small style={{ color: 'var(--color-text-secondary)', fontSize: '0.75rem' }}>{language === 'ar' ? 'المحادثات' : 'Chats'}</small>
+          <div className="stat-box">
+            <div className="stat-number">{storageStats.conversationsCount}</div>
+            <div className="stat-caption">{isAr ? 'المحادثات' : 'Chats'}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '0.75rem', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-            <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary)' }}>{storageStats.favoritesCount}</div>
-            <small style={{ color: 'var(--color-text-secondary)', fontSize: '0.75rem' }}>{language === 'ar' ? 'المفضلة' : 'Favorites'}</small>
+          <div className="stat-box">
+            <div className="stat-number">{storageStats.favoritesCount}</div>
+            <div className="stat-caption">{isAr ? 'المحفوظات' : 'Saved'}</div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="btn-danger"
-            onClick={onClearHistory}
-            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-          >
-            <TrashIcon size={16} />
-            <span>{language === 'ar' ? 'مسح سجل المحادثات' : 'Clear Chat History'}</span>
-          </button>
+        <div className="settings-actions-row">
+          {confirmClear ? (
+            <div className="settings-confirm-clear">
+              <span className="confirm-clear-text">
+                {isAr ? 'هل أنت متأكد من مسح جميع محادثات المساعد؟' : 'Confirm clearing all chat conversations?'}
+              </span>
+              <button
+                type="button"
+                className="btn-danger settings-action-btn"
+                onClick={() => {
+                  onClearHistory();
+                  setConfirmClear(false);
+                }}
+              >
+                {isAr ? 'نعم، امسح المحادثات' : 'Yes, Delete All'}
+              </button>
+              <button
+                type="button"
+                className="btn-secondary settings-action-btn"
+                onClick={() => setConfirmClear(false)}
+              >
+                {isAr ? 'إلغاء' : 'Cancel'}
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="btn-danger-outline settings-action-btn"
+              onClick={() => setConfirmClear(true)}
+            >
+              <TrashIcon size={16} />
+              <span>{isAr ? 'مسح سجل المحادثات' : 'Clear Chat History'}</span>
+            </button>
+          )}
 
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary settings-action-btn"
             onClick={onResetDatabase}
           >
-            {language === 'ar' ? 'إعادة فحص وتهيئة التخزين المحلي' : 'Re-verify Database'}
+            <CheckIcon size={16} />
+            <span>{isAr ? 'إعادة فحص وتهيئة التخزين المحلي' : 'Re-verify Database'}</span>
           </button>
         </div>
       </div>

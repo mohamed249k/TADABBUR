@@ -1,0 +1,37 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 108,
+  "surahNameAr": "الكوثر",
+  "totalVerses": 3,
+  "recordCount": 2,
+  "records": [
+    {
+      "id": "al-muyassar:108:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 108,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "فأخلص لربك صلاتك كلها، واذبح ذبيحتك له وعل اسمه وحده.",
+      "volumeNumber": 1,
+      "pageStart": 602,
+      "pageEnd": 602,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:108:3_3",
+      "sourceId": "al-muyassar",
+      "surahId": 108,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "textContent": "إن مبغضك ومبغض ما جئت نه من الهدى والنور، هو المنقطع أثره، المقطوع من كل خير. . و ك",
+      "volumeNumber": 1,
+      "pageStart": 602,
+      "pageEnd": 602,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

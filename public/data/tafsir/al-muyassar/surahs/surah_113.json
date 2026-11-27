@@ -1,0 +1,79 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 113,
+  "surahNameAr": "الفلق",
+  "totalVerses": 5,
+  "recordCount": 5,
+  "records": [
+    {
+      "id": "al-muyassar:113:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 113,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "قل -أيها الرسول-: أعـوذ وأعتصم برب الفلق، وهو الصبح.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:113:2_2",
+      "sourceId": "al-muyassar",
+      "surahId": 113,
+      "fromAyah": 2,
+      "toAyah": 2,
+      "textContent": "من شر ججيع المخلوقات وأذاها. لبة خد، هى مق ى ب (نقيق لهر",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:113:3_3",
+      "sourceId": "al-muyassar",
+      "surahId": 113,
+      "fromAyah": 3,
+      "toAyah": 3,
+      "textContent": "ومن شر ليل شديد الظلمة إذا دخل وتغلغل، وما فيه من الشرور والمؤذيات.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:113:4_4",
+      "sourceId": "al-muyassar",
+      "surahId": 113,
+      "fromAyah": 4,
+      "toAyah": 4,
+      "textContent": "ومن شر الساحرات اللات ينفخن فيا يعقدن من عقد بقصد السحر.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    },
+    {
+      "id": "al-muyassar:113:5_5",
+      "sourceId": "al-muyassar",
+      "surahId": 113,
+      "fromAyah": 5,
+      "toAyah": 5,
+      "textContent": "ومن شر حاسد مبغض للناس إذا حسدهم على ما وهبهم الله من نعم، يريد زوالها عنهم وإيقاع الأذى بهم.",
+      "volumeNumber": 1,
+      "pageStart": 604,
+      "pageEnd": 604,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

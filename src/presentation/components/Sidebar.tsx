@@ -59,9 +59,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           <button
             type="button"
-            className="btn-icon"
+            className="btn-icon sidebar-close-btn"
             onClick={onCloseMobile}
-            style={{ display: 'none' }} /* will be shown on mobile via CSS media query */
             aria-label="Close sidebar"
           >
             <XIcon size={18} />

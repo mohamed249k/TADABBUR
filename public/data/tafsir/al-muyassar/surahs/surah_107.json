@@ -1,0 +1,23 @@
+{
+  "sourceId": "al-muyassar",
+  "surahId": 107,
+  "surahNameAr": "الماعون",
+  "totalVerses": 7,
+  "recordCount": 1,
+  "records": [
+    {
+      "id": "al-muyassar:107:1_1",
+      "sourceId": "al-muyassar",
+      "surahId": 107,
+      "fromAyah": 1,
+      "toAyah": 1,
+      "textContent": "إنا أعطيناك -أيها النبي- الخير الكثير في الدنيا والآخرة، ومن ذلك نهر الكوثر في الجنة الذي حافتاه خيام اللؤلؤ",
+      "volumeNumber": 1,
+      "pageStart": 602,
+      "pageEnd": 602,
+      "isMultiAyah": false,
+      "entryType": "standard",
+      "verificationStatus": "verified"
+    }
+  ]
+}

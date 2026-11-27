@@ -15,10 +15,9 @@ export function registerServiceWorker(callbacks: SWRegistrationCallbacks = {}): 
     return;
   }
 
-  // Register once the window finishes loading
-  window.addEventListener('load', async () => {
+  const register = async () => {
     try {
-      // In Vite, sw.js in public/ is served at root /sw.js
+      // Relative ./sw.js resolves cleanly on both root domains and GitHub Pages subpaths
       const swUrl = `${import.meta.env.BASE_URL}sw.js`;
       const registration = await navigator.serviceWorker.register(swUrl);
 
@@ -49,5 +48,14 @@ export function registerServiceWorker(callbacks: SWRegistrationCallbacks = {}): 
         console.warn('[ServiceWorker] Registration failed:', err);
       }
     }
-  });
+  };
+
+  // Register immediately if load has already fired (React useEffect runs after mount)
+  if (document.readyState === 'complete') {
+    void register();
+  } else {
+    window.addEventListener('load', () => {
+      void register();
+    }, { once: true });
+  }
 }

@@ -2,13 +2,26 @@
  * Core Retrieval Engine for Tadabbur
  *
  * Connects the deterministic search parser to local IndexedDB repositories.
- * Coordinates input parsing, bounds validation, and local verse retrieval
- * with zero external network dependencies.
+ * Coordinates input parsing, bounds validation, local verse retrieval, and
+ * scholarly Tafsir resolution with zero external network dependencies.
  */
 
 import { parseQuranQuery, ParseQueryResult } from '../search/parser';
-import { IQuranRepository } from '../../domain/repositories';
-import { SurahMetadata, AyahRecord } from '../../domain/models';
+import { FAMOUS_PASSAGES } from '../assistant/ConversationalEngine';
+import { IQuranRepository, ITafsirRepository } from '../../domain/repositories';
+import { SurahMetadata, AyahRecord, TafsirEntry, TafsirSourceMetadata } from '../../domain/models';
+import { IBN_KATHIR_DEFAULT_METADATA, AL_MUYASSAR_DEFAULT_METADATA } from '../../infrastructure/repositories/TafsirRepository';
+
+export function detectExplicitTafsirSource(query: string): 'al-muyassar' | 'ibn-kathir' | null {
+  const norm = query.toLowerCase();
+  if (/(?:تفسير\s+)?(?:ال)?ميسر|muyassar/i.test(norm)) {
+    return 'al-muyassar';
+  }
+  if (/ابن\s*كثير|ابنكثير|ibn[- ]?kathir/i.test(norm)) {
+    return 'ibn-kathir';
+  }
+  return null;
+}
 
 export interface QuranRetrievalSuccess {
   status: 'SUCCESS';
@@ -24,6 +37,10 @@ export interface QuranRetrievalSuccess {
     url: string;
     copyrightNotice: string;
   };
+  isTafsirRequest?: boolean;
+  tafsirInstalled?: boolean;
+  tafsirEntries?: TafsirEntry[];
+  tafsirSource?: TafsirSourceMetadata;
 }
 
 export interface QuranRetrievalError {
@@ -56,14 +73,26 @@ const TANZIL_ATTRIBUTION = {
 
 export class QuranRetrievalEngine {
   private readonly quranRepo: IQuranRepository;
+  private readonly tafsirRepo?: ITafsirRepository;
 
-  constructor(quranRepo: IQuranRepository) {
+  constructor(quranRepo: IQuranRepository, tafsirRepo?: ITafsirRepository) {
     this.quranRepo = quranRepo;
+    this.tafsirRepo = tafsirRepo;
   }
 
-  public async resolveAndRetrieve(rawQuery: string): Promise<QuranRetrievalResult> {
+  public async resolveAndRetrieve(rawQuery: string, sourceIdOverride?: string): Promise<QuranRetrievalResult> {
+    // 0. Stage 0: Resolve famous Quranic passage shortcuts if applicable
+    let effectiveQuery = rawQuery.trim();
+    for (const item of FAMOUS_PASSAGES) {
+      if (item.patterns.some((p) => p.test(effectiveQuery))) {
+        const isTafsir = /تفسير|معنى|شرح/i.test(effectiveQuery);
+        effectiveQuery = isTafsir ? `تفسير ${item.resolvedQuery}` : item.resolvedQuery;
+        break;
+      }
+    }
+
     // 1. Stage 1: Deterministic natural language parsing & entity extraction
-    const parsed: ParseQueryResult = parseQuranQuery(rawQuery);
+    const parsed: ParseQueryResult = parseQuranQuery(effectiveQuery);
 
     if (parsed.status === 'ERROR') {
       return {
@@ -125,6 +154,49 @@ export class QuranRetrievalEngine {
         };
       }
 
+      // 4. Stage 4: Tafsir Exegesis Retrieval (if requested or available)
+      const isTafsirRequest = /تفسير|معنى|شرح|tafsir|exegesis|meaning/i.test(rawQuery);
+      let tafsirInstalled = false;
+      let tafsirEntries: TafsirEntry[] | undefined = undefined;
+      let tafsirSource: TafsirSourceMetadata | undefined = undefined;
+
+      if (this.tafsirRepo) {
+        const explicitSource = sourceIdOverride || detectExplicitTafsirSource(rawQuery);
+        if (explicitSource) {
+          const available = await this.tafsirRepo.getAvailableSources();
+          const found = available.find((s) => s.id === explicitSource);
+          tafsirSource = found || (explicitSource === 'al-muyassar'
+            ? { ...AL_MUYASSAR_DEFAULT_METADATA }
+            : { ...IBN_KATHIR_DEFAULT_METADATA });
+        } else {
+          tafsirSource = await this.tafsirRepo.getActiveSource();
+        }
+
+        tafsirInstalled = await this.tafsirRepo.isSourceInstalled(tafsirSource.id);
+        tafsirSource.isInstalled = tafsirInstalled;
+
+        if (tafsirInstalled) {
+          const minAyah = Math.min(...parsed.ayahs);
+          const maxAyah = Math.max(...parsed.ayahs);
+
+          if (parsed.ayahs.length === 1) {
+            const entry = await this.tafsirRepo.getTafsirEntry(tafsirSource.id, parsed.surah.id, parsed.ayahs[0]);
+            if (entry) {
+              tafsirEntries = [entry];
+            } else {
+              tafsirEntries = [];
+            }
+          } else {
+            tafsirEntries = await this.tafsirRepo.getTafsirEntriesForRange(
+              tafsirSource.id,
+              parsed.surah.id,
+              minAyah,
+              maxAyah
+            );
+          }
+        }
+      }
+
       return {
         status: 'SUCCESS',
         rawQuery,
@@ -132,7 +204,11 @@ export class QuranRetrievalEngine {
         verses,
         ranges: parsed.ranges,
         isWholeSurah: parsed.isWholeSurah,
-        attribution: TANZIL_ATTRIBUTION
+        attribution: TANZIL_ATTRIBUTION,
+        isTafsirRequest,
+        tafsirInstalled,
+        tafsirEntries,
+        tafsirSource
       };
     } catch (err) {
       return {

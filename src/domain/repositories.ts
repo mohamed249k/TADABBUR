@@ -24,6 +24,15 @@ export interface ITafsirRepository {
   getAvailableSources(): Promise<TafsirSourceMetadata[]>;
   getTafsirEntry(sourceId: string, surahNumber: number, verseNumber: number): Promise<TafsirEntry | null>;
   getTafsirEntriesForRange(sourceId: string, surahNumber: number, fromVerse: number, toVerse: number): Promise<TafsirEntry[]>;
+  saveTafsirEntries(entries: TafsirEntry[]): Promise<void>;
+  isSourceInstalled(sourceId: string): Promise<boolean>;
+  setSourceInstalled(sourceId: string, isInstalled: boolean): Promise<void>;
+  getSourceRecordCount(sourceId: string): Promise<number>;
+  getSurahRecordCount(sourceId: string, surahId: number): Promise<number>;
+  deleteSourceEntries(sourceId: string): Promise<void>;
+  resolveCrossReference(referenceTargetId: string): Promise<TafsirEntry | null>;
+  getStorageUsage(sourceId: string): Promise<{ totalEntries: number; estimatedBytes: number }>;
+  close(): void;
 }
 
 /**
